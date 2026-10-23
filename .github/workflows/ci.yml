@@ -43,6 +43,9 @@ jobs:
       - name: Check TypeScript types
         run: pnpm typecheck
 
+      - name: Audit brand assets (size and metadata)
+        run: pnpm check:assets
+
       - name: Run unit and integration tests
         run: pnpm test
 
