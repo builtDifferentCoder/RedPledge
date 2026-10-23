@@ -99,6 +99,7 @@ export const siteConfig: SiteConfig = SiteConfigSchema.parse({
       links: [
         { label: "Services", href: "/services" },
         { label: "Work", href: "/work" },
+        { label: "Industries", href: "/industries" },
         { label: "About Us", href: "/about" },
         { label: "Contact", href: "/contact" },
         { label: "Styleguide", href: "/styleguide" },

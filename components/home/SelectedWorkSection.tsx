@@ -20,6 +20,10 @@ interface SelectedWorkSectionProps {
 }
 
 export function SelectedWorkSection({ work }: SelectedWorkSectionProps) {
+  if (!work || work.length === 0) {
+    return null;
+  }
+
   return (
     <Section variant="blush" diagonal="top" className="py-20 sm:py-28">
       <Container size="lg">

@@ -8,8 +8,11 @@ import { SelectedWorkSection } from "@/components/home/SelectedWorkSection";
 import { ServicesGridSection } from "@/components/home/ServicesGridSection";
 import { TechMarqueeSection } from "@/components/home/TechMarqueeSection";
 import { homeContent } from "@/content/home";
+import { getHomepageSelectedWork } from "@/content/work";
 
 export default function Home() {
+  const selectedWork = getHomepageSelectedWork();
+
   return (
     <>
       {/* 1. Hero */}
@@ -21,8 +24,8 @@ export default function Home() {
       {/* 3. Services Grid */}
       <ServicesGridSection services={homeContent.services} />
 
-      {/* 4. Selected Work */}
-      <SelectedWorkSection work={homeContent.selectedWork} />
+      {/* 4. Selected Work (Drafts excluded unless preview flag is set) */}
+      <SelectedWorkSection work={selectedWork} />
 
       {/* 5. How We Work */}
       <HowWeWorkSection steps={homeContent.howWeWork} />

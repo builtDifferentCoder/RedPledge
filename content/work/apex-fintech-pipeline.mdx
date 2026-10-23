@@ -1,0 +1,39 @@
+---
+title: "Automated Lending Intake Engine"
+client: "Apex Capital (UK)"
+summary: "Replaced manual credit application reviews with an asynchronous n8n ingestion pipeline and OCR document parser."
+services:
+  - "AI & Workflow Automation"
+  - "Custom Software"
+stack:
+  - "n8n"
+  - "Python"
+  - "PostgreSQL"
+  - "FastAPI"
+year: 2025
+outcome: "82% Reduction in Processing Time"
+coverImage: "/brand/redledge-logo-full.svg"
+draft: true
+industry: "FinTech & Banking"
+---
+
+## Problem
+
+Underwriting analysts spent an average of 42 minutes manually re-entering PDF balance sheets, bank statements, and company filings into legacy CRM spreadsheets. Peak submission volumes overwhelmed the manual triage team, stretching credit decision turnarounds to over three business days and creating client friction.
+
+## Solution
+
+We engineered a resilient, self-hosted n8n workflow cluster running on dedicated Kubernetes infrastructure. Incoming PDF packages are intercepted via webhook, securely split, and parsed through deterministic OCR and schema-validated LLM extraction routines. Extracted financial tables are reconciled against UK Companies House records and pushed directly into the core underwriting database.
+
+## Stack
+
+- **Workflow Orchestration**: Self-hosted n8n cluster with Redis dead-letter queues.
+- **Parsing Microservices**: FastAPI in Python with Pydantic schema validation.
+- **Data Persistence**: PostgreSQL with row-level encryption.
+- **Integration**: Automated webhooks connected to HubSpot and Cal.com triage queues.
+
+## Outcome
+
+- **82% reduction** in manual processing latency per loan intake package.
+- **Turnaround dropped** from 72 hours down to under 4 minutes for verified submissions.
+- **Zero data leaks**: Entire pipeline runs on sovereign private cloud infrastructure with complete audit logging.
