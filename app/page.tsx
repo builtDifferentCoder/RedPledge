@@ -1,99 +1,43 @@
-import Link from "next/link";
-
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/Card";
-import { Container } from "@/components/ui/Container";
-import { Heading } from "@/components/ui/Heading";
-import { Section } from "@/components/ui/Section";
-import { Sticker } from "@/components/ui/Sticker";
-import { siteConfig } from "@/content/site";
+import { FaqSection } from "@/components/home/FaqSection";
+import { FinalCtaSection } from "@/components/home/FinalCtaSection";
+import { HeroSection } from "@/components/home/HeroSection";
+import { HowWeWorkSection } from "@/components/home/HowWeWorkSection";
+import { IndustriesSection } from "@/components/home/IndustriesSection";
+import { ProofSection } from "@/components/home/ProofSection";
+import { SelectedWorkSection } from "@/components/home/SelectedWorkSection";
+import { ServicesGridSection } from "@/components/home/ServicesGridSection";
+import { TechMarqueeSection } from "@/components/home/TechMarqueeSection";
+import { homeContent } from "@/content/home";
 
 export default function Home() {
   return (
-    <div>
-      {/* Hero Section */}
-      <Section variant="paper" className="py-20 md:py-28">
-        <Container size="lg" className="flex flex-col items-start gap-8">
-          <div className="flex flex-wrap items-center gap-3">
-            <Sticker variant="mint" tilt="left">
-              International Delivery • US & UK
-            </Sticker>
-            <Badge variant="sun">Zero Fluff • Pure Engineering</Badge>
-          </div>
+    <>
+      {/* 1. Hero */}
+      <HeroSection content={homeContent.hero} />
 
-          <Heading
-            level={1}
-            className="max-w-4xl text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl"
-          >
-            Engineering High-Impact AI, Web & Mobile Systems.
-          </Heading>
+      {/* 2. Tech Marquee */}
+      <TechMarqueeSection items={homeContent.marquee} />
 
-          <p className="font-body text-ink/80 max-w-2xl text-xl leading-relaxed font-medium">
-            {siteConfig.description}
-          </p>
+      {/* 3. Services Grid */}
+      <ServicesGridSection services={homeContent.services} />
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <Button asChild variant="primary" size="lg">
-              <Link href={siteConfig.cta.primary.href}>
-                {siteConfig.cta.primary.label}
-              </Link>
-            </Button>
-            <Button asChild variant="secondary" size="lg">
-              <Link href={siteConfig.cta.secondary.href}>
-                {siteConfig.cta.secondary.label}
-              </Link>
-            </Button>
-          </div>
-        </Container>
-      </Section>
+      {/* 4. Selected Work */}
+      <SelectedWorkSection work={homeContent.selectedWork} />
 
-      {/* 5 Divisions Highlight */}
-      <Section variant="blush" diagonal="top" className="py-20">
-        <Container size="lg">
-          <div className="mb-12">
-            <span className="text-maroon font-mono text-xs font-bold tracking-widest uppercase">
-              Core Divisions
-            </span>
-            <Heading
-              level={2}
-              className="mt-2 text-3xl font-extrabold sm:text-4xl"
-            >
-              Five Disciplines, Unified Delivery
-            </Heading>
-          </div>
+      {/* 5. How We Work */}
+      <HowWeWorkSection steps={homeContent.howWeWork} />
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {siteConfig.footer.divisions.links.map((division) => (
-              <Card key={division.label} variant="paper" className="h-full">
-                <CardHeader>
-                  <CardTitle className="font-display text-xl font-bold">
-                    {division.label}
-                  </CardTitle>
-                  <CardDescription>
-                    End-to-end architecture, implementation, and production
-                    hardening.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <Link
-                    href={division.href}
-                    className="text-red hover:text-ink focus-visible:outline-ink font-mono text-xs font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
-                  >
-                    Explore Division →
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </Container>
-      </Section>
-    </div>
+      {/* 6. Industries Chips */}
+      <IndustriesSection industries={homeContent.industries} />
+
+      {/* 7. Proof Section (Honesty rule enforced) */}
+      <ProofSection proof={homeContent.proof} />
+
+      {/* 8. FAQ Accordion */}
+      <FaqSection faqs={homeContent.faqs} />
+
+      {/* 9. Final CTA Block */}
+      <FinalCtaSection cta={homeContent.finalCta} />
+    </>
   );
 }

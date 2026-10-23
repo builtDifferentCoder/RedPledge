@@ -37,7 +37,7 @@ export default function ErrorBoundary({ error, reset }: ErrorProps) {
           </div>
 
           <CardHeader className="pt-8">
-            <span className="text-red font-mono text-xs font-bold tracking-widest uppercase">
+            <span className="text-maroon font-mono text-xs font-bold tracking-widest uppercase">
               Unhandled Exception
             </span>
             <CardTitle className="font-display text-ink text-3xl font-black sm:text-4xl">
