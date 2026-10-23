@@ -1,69 +1,99 @@
-import Image from "next/image";
+import Link from "next/link";
+
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
+import { Heading } from "@/components/ui/Heading";
+import { Section } from "@/components/ui/Section";
+import { Sticker } from "@/components/ui/Sticker";
+import { siteConfig } from "@/content/site";
 
 export default function Home() {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex w-full max-w-3xl flex-1 flex-col items-center justify-between bg-white px-16 py-32 sm:items-start dark:bg-black">
-        <Image
-          className="h-5 w-[100px] dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl leading-10 font-semibold tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div>
+      {/* Hero Section */}
+      <Section variant="paper" className="py-20 md:py-28">
+        <Container size="lg" className="flex flex-col items-start gap-8">
+          <div className="flex flex-wrap items-center gap-3">
+            <Sticker variant="mint" tilt="left">
+              International Delivery • US & UK
+            </Sticker>
+            <Badge variant="sun">Zero Fluff • Pure Engineering</Badge>
+          </div>
+
+          <Heading
+            level={1}
+            className="max-w-4xl text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl"
+          >
+            Engineering High-Impact AI, Web & Mobile Systems.
+          </Heading>
+
+          <p className="font-body text-ink/80 max-w-2xl text-xl leading-relaxed font-medium">
+            {siteConfig.description}
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="bg-foreground text-background flex h-12 w-full items-center justify-center gap-2 rounded-full px-5 transition-colors hover:bg-[#383838] md:w-[158px] dark:hover:bg-[#ccc]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="h-[14px] w-4 dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] md:w-[158px] dark:border-white/[.145] dark:hover:bg-[#1a1a1a]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <Button asChild variant="primary" size="lg">
+              <Link href={siteConfig.cta.primary.href}>
+                {siteConfig.cta.primary.label}
+              </Link>
+            </Button>
+            <Button asChild variant="secondary" size="lg">
+              <Link href={siteConfig.cta.secondary.href}>
+                {siteConfig.cta.secondary.label}
+              </Link>
+            </Button>
+          </div>
+        </Container>
+      </Section>
+
+      {/* 5 Divisions Highlight */}
+      <Section variant="blush" diagonal="top" className="py-20">
+        <Container size="lg">
+          <div className="mb-12">
+            <span className="text-maroon font-mono text-xs font-bold tracking-widest uppercase">
+              Core Divisions
+            </span>
+            <Heading
+              level={2}
+              className="mt-2 text-3xl font-extrabold sm:text-4xl"
+            >
+              Five Disciplines, Unified Delivery
+            </Heading>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {siteConfig.footer.divisions.links.map((division) => (
+              <Card key={division.label} variant="paper" className="h-full">
+                <CardHeader>
+                  <CardTitle className="font-display text-xl font-bold">
+                    {division.label}
+                  </CardTitle>
+                  <CardDescription>
+                    End-to-end architecture, implementation, and production
+                    hardening.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Link
+                    href={division.href}
+                    className="text-red hover:text-ink focus-visible:outline-ink font-mono text-xs font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    Explore Division →
+                  </Link>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </Container>
+      </Section>
     </div>
   );
 }

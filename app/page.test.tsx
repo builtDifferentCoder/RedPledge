@@ -6,7 +6,11 @@ import Home from "./page";
 
 describe("Home Page Smoke Test", () => {
   it("renders the main landmark and heading", () => {
-    const { container } = render(<Home />);
+    const { container } = render(
+      <main id="main-content">
+        <Home />
+      </main>
+    );
 
     expect(screen.getByRole("main")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
@@ -14,7 +18,11 @@ describe("Home Page Smoke Test", () => {
   });
 
   it("passes basic accessibility checks with vitest-axe", async () => {
-    const { container } = render(<Home />);
+    const { container } = render(
+      <main id="main-content">
+        <Home />
+      </main>
+    );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });

@@ -8,6 +8,11 @@ import {
 } from "next/font/google";
 import type { ReactNode } from "react";
 
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import { SkipLink } from "@/components/SkipLink";
+import { siteConfig } from "@/content/site";
+
 const displayFont = Bricolage_Grotesque({
   variable: "--font-display",
   subsets: ["latin"],
@@ -27,12 +32,28 @@ const monoFont = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "RedPledge | Full-Service Tech Agency",
-  description:
-    "AI & workflow automation, web development, app development, custom software engineering, and continuous support.",
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: `${siteConfig.name} | ${siteConfig.tagline}`,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
   icons: {
     icon: "/brand/redledge-mark.svg",
     apple: "/apple-touch-icon.png",
+  },
+  openGraph: {
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
+    description: siteConfig.description,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
+    description: siteConfig.description,
   },
 };
 
@@ -46,8 +67,17 @@ export default function RootLayout({
       lang="en"
       className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} h-full antialiased`}
     >
-      <body className="bg-paper text-ink font-body flex min-h-full flex-col">
-        {children}
+      <body className="bg-paper font-body text-ink flex min-h-full flex-col">
+        <SkipLink />
+        <Navbar />
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 focus:outline-none"
+        >
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

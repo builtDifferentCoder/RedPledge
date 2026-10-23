@@ -8,12 +8,19 @@ export type HeadingSize = "display" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
 export interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {
   as?: HeadingLevel;
+  level?: 1 | 2 | 3 | 4 | 5 | 6 | HeadingLevel;
   size?: HeadingSize;
 }
 
 export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
-  ({ className, as = "h2", size, children, ...props }, ref) => {
-    const Component = as;
+  ({ className, as, level, size, children, ...props }, ref) => {
+    let Component: HeadingLevel = "h2";
+    if (as) {
+      Component = as;
+    } else if (level) {
+      Component =
+        typeof level === "number" ? (`h${level}` as HeadingLevel) : level;
+    }
 
     const sizeMapping: Record<HeadingSize, string> = {
       display: "text-5xl sm:text-7xl font-black tracking-tight leading-none",
