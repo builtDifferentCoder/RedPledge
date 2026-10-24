@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { generateBreadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import {
@@ -19,16 +20,40 @@ import { siteConfig } from "@/content/site";
 import { getAllWorkEntries } from "@/content/work";
 
 export const metadata: Metadata = {
-  title: `Case Studies & Delivered Engineering Work | ${siteConfig.name}`,
+  title: "Case Studies & Delivered Engineering Work",
   description:
     "Explore case studies of production AI automation, web applications, mobile platforms, and custom software systems built by RedPledge.",
+  alternates: {
+    canonical: "/work",
+  },
+  openGraph: {
+    title: `Case Studies & Delivered Engineering Work | ${siteConfig.name}`,
+    description:
+      "Explore case studies of production AI automation, web applications, mobile platforms, and custom software systems built by RedPledge.",
+    url: "/work",
+    siteName: siteConfig.name,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Case Studies & Delivered Engineering Work | ${siteConfig.name}`,
+    description:
+      "Explore case studies of production AI automation, web applications, mobile platforms, and custom software systems built by RedPledge.",
+  },
 };
 
 export default function WorkOverviewPage() {
   const workEntries = getAllWorkEntries();
+  const breadcrumbJsonLd = generateBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Work", path: "/work" },
+  ]);
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd} />
+
       {/* 1. Header Hero */}
       <Section variant="paper" className="py-16 sm:py-24">
         <Container size="lg">

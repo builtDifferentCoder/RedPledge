@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { generateBreadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import {
@@ -31,16 +32,40 @@ const serviceCardVariantMap: Record<AccentColorToken, CardVariant> = {
 };
 
 export const metadata: Metadata = {
-  title: `Technology Services & Engineering Divisions | ${siteConfig.name}`,
+  title: "Technology Services & Engineering Divisions",
   description:
     "Explore RedPledge's five core engineering divisions: AI automation, web development, mobile apps, custom software, and ongoing maintenance.",
+  alternates: {
+    canonical: "/services",
+  },
+  openGraph: {
+    title: `Technology Services & Engineering Divisions | ${siteConfig.name}`,
+    description:
+      "Explore RedPledge's five core engineering divisions: AI automation, web development, mobile apps, custom software, and ongoing maintenance.",
+    url: "/services",
+    siteName: siteConfig.name,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Technology Services & Engineering Divisions | ${siteConfig.name}`,
+    description:
+      "Explore RedPledge's five core engineering divisions: AI automation, web development, mobile apps, custom software, and ongoing maintenance.",
+  },
 };
 
 export default function ServicesOverviewPage() {
   const services = getAllServices();
+  const breadcrumbJsonLd = generateBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+  ]);
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd} />
+
       {/* Hero Header */}
       <Section variant="paper" className="py-16 sm:py-24">
         <Container size="lg">
