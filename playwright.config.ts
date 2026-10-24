@@ -1,3 +1,5 @@
+process.env.MOCK_INTEGRATIONS = "1";
+
 import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
@@ -31,5 +33,9 @@ export default defineConfig({
     url: "http://127.0.0.1:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    env: {
+      ...process.env,
+      MOCK_INTEGRATIONS: "1",
+    },
   },
 });
