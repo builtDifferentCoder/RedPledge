@@ -1,0 +1,39 @@
+---
+title: "Real-Time Infrastructure Analytics"
+client: "CloudScale Inc (US)"
+summary: "Engineered an enterprise observability dashboard processing 2.4 million metrics/min with zero visual latency."
+services:
+  - "Web Development"
+  - "Custom Software"
+stack:
+  - "Next.js"
+  - "TypeScript"
+  - "Tailwind CSS"
+  - "WebSockets"
+year: 2025
+outcome: "99.99% Uptime Across 12 Regions"
+coverImage: "/brand/redledge-logo-full.svg"
+draft: true
+industry: "B2B SaaS"
+---
+
+## Problem
+
+CloudScale's engineering telemetry portal suffered from significant rendering lag and intermittent WebSocket disconnections when visualizing real-time metrics across 12 distributed cloud regions. The existing frontend bundle was over 8 MB, leading to 5-second initial load times and severe browser thread freezing.
+
+## Solution
+
+We re-architected the client web interface from the ground up using Next.js App Router, React Server Components, and strict TypeScript typing. We separated high-frequency telemetry ingestion into an optimized canvas worker pipeline, reducing main-thread load to under 16ms per frame. Design system tokens were consolidated into Tailwind v4 with full keyboard navigation and zero-layout-shift rendering.
+
+## Stack
+
+- **Frontend Runtime**: Next.js App Router, TypeScript strict mode, React 19.
+- **Styling & Accessibility**: Tailwind CSS v4, Radix UI accessibility primitives.
+- **Data Streaming**: WebSockets with exponential reconnection and binary protocol serialization.
+- **Testing**: Playwright cross-browser test suite and Vitest unit coverage.
+
+## Outcome
+
+- **99.99% uptime** telemetry view maintained across peak traffic spikes.
+- **Bundle size shrunk by 74%**, driving Lighthouse performance scores from 48 to 98.
+- **Sub-100ms** end-to-end data latency from edge server collectors to the client browser view.

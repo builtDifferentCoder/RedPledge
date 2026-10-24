@@ -14,6 +14,7 @@ import {
   supportMaintenanceService,
   webDevelopmentService,
 } from "@/content/services";
+import { getAllWorkSlugs } from "@/content/work";
 
 describe("Services Content & Schema Validation", () => {
   const allServices = [
@@ -88,11 +89,15 @@ describe("Services Content & Schema Validation", () => {
     expect(notFoundService).toBeUndefined();
   });
 
-  // Prompt 7 will build the dedicated /work portfolio collection.
-  // As instructed: "skip if work is not built yet, and leave a TODO test that turns on in Prompt 7".
-  it.todo(
-    "validates that every related work slug exists in the /work collection (to be turned on in Prompt 7)"
-  );
+  // Prompt 7 requirement: Turn on the TODO test from Prompt 6 for related work slugs.
+  it("validates that every related work slug exists in the /work collection", () => {
+    const allWorkSlugs = getAllWorkSlugs({ includeDrafts: true });
+    for (const service of allServices) {
+      for (const slug of service.relatedWorkSlugs) {
+        expect(allWorkSlugs).toContain(slug);
+      }
+    }
+  });
 
   it("verifies related work slugs are non-empty string arrays in current service definitions", () => {
     for (const service of allServices) {

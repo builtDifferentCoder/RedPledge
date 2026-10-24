@@ -104,3 +104,9 @@ All pull requests trigger the GitHub Actions CI pipeline defined in [`.github/wo
 - Tests cover new features and accessibility
 - Pull request is opened with checklist filled
 - CI checks report green
+
+---
+
+## Legal Review Notice
+
+The Privacy Policy (`/privacy`) and Terms of Service (`/terms`) included in this repository are standard agency templates and require formal legal review and customization by qualified legal counsel in your respective operating jurisdictions (US, UK, and international) prior to commercial production launch. In non-production environments, an advisory banner is rendered at the top of both pages to remind the team of this requirement.

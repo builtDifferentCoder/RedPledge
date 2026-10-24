@@ -1,0 +1,39 @@
+---
+title: "Offline-First Logistics Mobile App"
+client: "Pulse Logistics (US & UK)"
+summary: "Built a field technician mobile app with local SQLite queuing, background barcode scanning, and auto-sync."
+services:
+  - "App Development"
+  - "Ongoing Support & Maintenance"
+stack:
+  - "Flutter"
+  - "Dart"
+  - "SQLite"
+  - "Background GPS"
+year: 2025
+outcome: "40k+ Active Daily Dispatches"
+coverImage: "/brand/redledge-logo-full.svg"
+draft: true
+industry: "Logistics & Supply Chain"
+---
+
+## Problem
+
+Field technicians operating in underground transit hubs and rural distribution depots frequently experienced lost parcel status updates when cellular connectivity dropped. The previous hybrid mobile app locked up or wiped unsaved form state upon signal disruption, causing missing custody audit trails.
+
+## Solution
+
+We designed and delivered an offline-first mobile application in Flutter and Dart. All technician actions (barcode scans, photographic proof of delivery, recipient signatures) commit immediately to an embedded SQLite database before attempting network dispatch. A deterministic background sync engine verifies idempotency keys and flushes pending mutations as soon as network telemetry signals connectivity.
+
+## Stack
+
+- **Cross-Platform Core**: Flutter 3.x & Dart with 120Hz smooth animations.
+- **Local Persistence**: SQLite with Drift schema migrations and atomic transactions.
+- **Hardware Integration**: High-speed camera barcode scanning and background location tracking.
+- **Delivery**: Automated CI/CD deployments through Fastlane to Google Play and Apple TestFlight.
+
+## Outcome
+
+- **40,000+ daily package dispatches** processed without a single dropped transaction.
+- **Zero data loss** reported over an initial 6-month field trial across UK and US metropolitan areas.
+- **Driver triage overhead slashed by 65%** through automated package verification alerts.
