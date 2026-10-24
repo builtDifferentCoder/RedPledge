@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
+@theme {
+  /* Brand Palette from CLAUDE.md */
+  --color-ink: #1a0505;
+  --color-paper: #fff8f3;
+  --color-maroon: #630000;
+  --color-red: #fb0f0c;
+  --color-coral: #fc4344;
+  --color-pink: #fd6c71;
+  --color-blush: #fad5db;
+  --color-sun: #ffd84d;
+  --color-mint: #9be8c8;
+
+  /* Typography */
+  --font-display: var(--font-display), sans-serif;
+  --font-body: var(--font-body), sans-serif;
+  --font-mono: var(--font-mono), monospace;
+
+  /* Neo-brutalist Radius Tokens (12px to 16px) */
+  --radius-sm: 12px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Neo-brutalist Hard Shadows (zero blur, hard offset) */
+  --shadow-hard-xs: 1.5px 1.5px 0px 0px #1a0505;
+  --shadow-hard-sm: 2px 2px 0px 0px #1a0505;
+  --shadow-hard: 4px 4px 0px 0px #1a0505;
+  --shadow-hard-md: 6px 6px 0px 0px #1a0505;
+  --shadow-hard-lg: 8px 8px 0px 0px #1a0505;
+
+  /* Border width token */
+  --border-width-ink: 2.5px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Neo-brutalism Utilities */
+.border-ink {
+  border-width: 2.5px;
+  border-color: #1a0505;
+}
+
+.shadow-hard {
+  box-shadow: 4px 4px 0px 0px #1a0505;
+}
+
+.shadow-hard-sm {
+  box-shadow: 2px 2px 0px 0px #1a0505;
+}
+
+.shadow-hard-md {
+  box-shadow: 6px 6px 0px 0px #1a0505;
+}
+
+.shadow-hard-lg {
+  box-shadow: 8px 8px 0px 0px #1a0505;
 }
