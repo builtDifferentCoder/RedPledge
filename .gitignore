@@ -46,6 +46,7 @@ Thumbs.db
 # Temporary assets & archives
 *.zip
 *.tar.gz
+/tmp/
 
 # Vercel
 .vercel
