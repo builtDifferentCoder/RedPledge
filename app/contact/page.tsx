@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 
 import { CalEmbed } from "@/components/contact/CalEmbed";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { generateBreadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
@@ -11,9 +12,27 @@ import { Sticker } from "@/components/ui/Sticker";
 import { siteConfig } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: `Contact & Start a Project | ${siteConfig.name}`,
+  title: "Contact & Start a Project",
   description:
     "Partner with senior technical leaders for workflow automation, full-stack web and mobile apps, and custom software engineering.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: `Contact & Start a Project | ${siteConfig.name}`,
+    description:
+      "Partner with senior technical leaders for workflow automation, full-stack web and mobile apps, and custom software engineering.",
+    url: "/contact",
+    siteName: siteConfig.name,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Contact & Start a Project | ${siteConfig.name}`,
+    description:
+      "Partner with senior technical leaders for workflow automation, full-stack web and mobile apps, and custom software engineering.",
+  },
 };
 
 const valuePoints = [
@@ -35,8 +54,14 @@ const valuePoints = [
 ];
 
 export default function ContactPage() {
+  const breadcrumbJsonLd = generateBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+  ]);
+
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd} />
       <Section
         variant="paper"
         className="border-ink border-b-[2.5px] py-16 sm:py-24"

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { LegalTodoBanner } from "@/components/legal/LegalTodoBanner";
+import { generateBreadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
@@ -10,14 +11,38 @@ import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: `Terms of Service | ${siteConfig.name}`,
+  title: "Terms of Service",
   description:
     "Standard terms of technical engagement, intellectual property transfer, and delivery governance with RedPledge Agency Ltd.",
+  alternates: {
+    canonical: "/terms",
+  },
+  openGraph: {
+    title: `Terms of Service | ${siteConfig.name}`,
+    description:
+      "Standard terms of technical engagement, intellectual property transfer, and delivery governance with RedPledge Agency Ltd.",
+    url: "/terms",
+    siteName: siteConfig.name,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Terms of Service | ${siteConfig.name}`,
+    description:
+      "Standard terms of technical engagement, intellectual property transfer, and delivery governance with RedPledge Agency Ltd.",
+  },
 };
 
 export default function TermsPage() {
+  const breadcrumbJsonLd = generateBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Terms of Service", path: "/terms" },
+  ]);
+
   return (
     <Section variant="paper" className="py-16 sm:py-24">
+      <JsonLd data={breadcrumbJsonLd} />
       <Container size="md">
         <div className="flex flex-col gap-8">
           <div className="flex flex-col items-start gap-4">

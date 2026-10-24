@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { LegalTodoBanner } from "@/components/legal/LegalTodoBanner";
+import { generateBreadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
@@ -10,14 +11,38 @@ import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: `Privacy Policy | ${siteConfig.name}`,
+  title: "Privacy Policy",
   description:
     "RedPledge Agency privacy policy, data protection governance, and client confidentiality standards.",
+  alternates: {
+    canonical: "/privacy",
+  },
+  openGraph: {
+    title: `Privacy Policy | ${siteConfig.name}`,
+    description:
+      "RedPledge Agency privacy policy, data protection governance, and client confidentiality standards.",
+    url: "/privacy",
+    siteName: siteConfig.name,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Privacy Policy | ${siteConfig.name}`,
+    description:
+      "RedPledge Agency privacy policy, data protection governance, and client confidentiality standards.",
+  },
 };
 
 export default function PrivacyPage() {
+  const breadcrumbJsonLd = generateBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Privacy Policy", path: "/privacy" },
+  ]);
+
   return (
     <Section variant="paper" className="py-16 sm:py-24">
+      <JsonLd data={breadcrumbJsonLd} />
       <Container size="md">
         <div className="flex flex-col gap-8">
           <div className="flex flex-col items-start gap-4">

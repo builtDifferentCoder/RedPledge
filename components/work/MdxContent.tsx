@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { compileMDX } from "next-mdx-remote/rsc";
 import type { ComponentPropsWithoutRef } from "react";
@@ -53,16 +54,17 @@ export const mdxComponents = {
       {...props}
     />
   ),
-  img: ({ src, alt, ...props }: ComponentPropsWithoutRef<"img">) => {
-    if (!src) return null;
+  img: ({ src, alt }: ComponentPropsWithoutRef<"img">) => {
+    if (!src || typeof src !== "string") return null;
     return (
       <span className="border-ink shadow-hard my-8 block overflow-hidden rounded-lg border-[2.5px] bg-white p-3">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={src}
           alt={alt || "Case study visual illustration"}
+          width={800}
+          height={450}
           className="h-auto max-h-[420px] w-full rounded object-contain"
-          {...props}
+          sizes="(max-width: 768px) 100vw, 800px"
         />
       </span>
     );

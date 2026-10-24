@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { generateBreadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import {
@@ -17,9 +18,27 @@ import { Sticker } from "@/components/ui/Sticker";
 import { siteConfig } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: `About Us & Engineering Leadership | ${siteConfig.name}`,
+  title: "About Us & Engineering Leadership",
   description:
     "Learn about RedPledge's engineering ethos, delivery methodology, and senior squad leadership.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: `About Us & Engineering Leadership | ${siteConfig.name}`,
+    description:
+      "Learn about RedPledge's engineering ethos, delivery methodology, and senior squad leadership.",
+    url: "/about",
+    siteName: siteConfig.name,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `About Us & Engineering Leadership | ${siteConfig.name}`,
+    description:
+      "Learn about RedPledge's engineering ethos, delivery methodology, and senior squad leadership.",
+  },
 };
 
 const missionPillars = [
@@ -109,8 +128,15 @@ const processSteps = [
 ];
 
 export default function AboutPage() {
+  const breadcrumbJsonLd = generateBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+  ]);
+
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd} />
+
       {/* 1. Hero Section */}
       <Section variant="paper" className="py-16 sm:py-24">
         <Container size="lg">

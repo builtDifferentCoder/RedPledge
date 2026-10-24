@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { generateBreadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import {
@@ -20,13 +21,35 @@ import { siteConfig } from "@/content/site";
 import { getAllWorkEntries } from "@/content/work";
 
 export const metadata: Metadata = {
-  title: `Industries & Sectors We Serve | ${siteConfig.name}`,
+  title: "Industries & Sectors We Serve",
   description:
     "Explore technology systems engineered across specialized industries including FinTech, Health Sciences, Logistics, and B2B SaaS.",
+  alternates: {
+    canonical: "/industries",
+  },
+  openGraph: {
+    title: `Industries & Sectors We Serve | ${siteConfig.name}`,
+    description:
+      "Explore technology systems engineered across specialized industries including FinTech, Health Sciences, Logistics, and B2B SaaS.",
+    url: "/industries",
+    siteName: siteConfig.name,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Industries & Sectors We Serve | ${siteConfig.name}`,
+    description:
+      "Explore technology systems engineered across specialized industries including FinTech, Health Sciences, Logistics, and B2B SaaS.",
+  },
 };
 
 export default function IndustriesPage() {
   const publishedWork = getAllWorkEntries();
+  const breadcrumbJsonLd = generateBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Industries", path: "/industries" },
+  ]);
 
   // Hide any industry with no published work
   const activeIndustries = homeContent.industries
@@ -43,6 +66,8 @@ export default function IndustriesPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd} />
+
       {/* 1. Header Hero */}
       <Section variant="paper" className="py-16 sm:py-24">
         <Container size="lg">

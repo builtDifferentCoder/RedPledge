@@ -8,6 +8,7 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
+    files: ["**/*.{jsx,tsx}"],
     rules: {
       ...jsxA11y.flatConfigs.recommended.rules,
     },
@@ -28,6 +29,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "node_modules/**",
     "coverage/**",
+    ".lighthouseci/**",
   ]),
 ]);
 
