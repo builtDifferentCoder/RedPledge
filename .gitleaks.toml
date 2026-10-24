@@ -1,0 +1,16 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore mock secrets and fixture files in testing and documentation"
+paths = [
+  '''^\.env\.example$''',
+  '''^__tests__/''',
+  '''^e2e/''',
+  '''^docs/''',
+  '''^\.lighthouseci/''',
+]
+regexes = [
+  '''mock_[a-zA-Z0-9_]+''',
+  '''1x00000000000000000000AA''',
+]
