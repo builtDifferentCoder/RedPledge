@@ -49,6 +49,9 @@ jobs:
       - name: Audit brand assets (size and metadata)
         run: pnpm check:assets
 
+      - name: Scan published content for forbidden placeholders (TODO/Lorem)
+        run: pnpm check:placeholders
+
       - name: Run unit and integration tests
         run: pnpm test
 
@@ -195,7 +198,7 @@ jobs:
           path: |
             playwright-report/
             test-results/
-          retention-days: 14
+            retention-days: 14
 
   lighthouse:
     name: Lighthouse CI

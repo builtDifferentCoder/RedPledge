@@ -8,6 +8,7 @@ import {
 } from "next/font/google";
 import type { ReactNode } from "react";
 
+import { PlausibleAnalytics } from "@/components/analytics/PlausibleAnalytics";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { SkipLink } from "@/components/SkipLink";
@@ -68,6 +69,7 @@ export default function RootLayout({
       className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} h-full antialiased`}
     >
       <body className="bg-paper font-body text-ink flex min-h-full flex-col">
+        <PlausibleAnalytics />
         <SkipLink />
         <Navbar />
         <main
