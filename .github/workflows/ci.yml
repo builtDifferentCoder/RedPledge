@@ -13,6 +13,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
+env:
+  MOCK_INTEGRATIONS: "1"
+
 jobs:
   quality:
     name: Quality Checks
