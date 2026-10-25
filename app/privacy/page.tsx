@@ -94,10 +94,9 @@ export default function PrivacyPage() {
                   discussed during intake.
                 </li>
                 <li>
-                  <strong>Anonymous Analytics:</strong> Privacy-focused,
-                  cookieless metrics via Plausible Analytics to monitor page
-                  traffic without tracking individual users or cross-site
-                  identities.
+                  <strong>Technical Telemetry:</strong> Standard server access
+                  logs and security challenge tokens to safeguard our
+                  infrastructure against DDoS attacks and automated abuse.
                 </li>
               </ul>
             </section>

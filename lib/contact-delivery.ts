@@ -234,7 +234,7 @@ export function handleLeadDeliveryResults(
       status: 502,
       success: false,
       clientMessage:
-        "We were unable to process your inquiry at this moment. Please try booking a call directly or contact us at contact@redpledge.com.",
+        "We were unable to process your inquiry at this moment. Please try booking a call directly or contact us at awais@support.redpledge.tech.",
       emailSuccess: false,
       n8nSuccess: false,
     };

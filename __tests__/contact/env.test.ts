@@ -7,18 +7,17 @@ describe("Environment Variables Validation (lib/env.ts)", () => {
     NODE_ENV: "development",
     NEXT_PUBLIC_SITE_URL: "https://redpledge.com",
     MOCK_INTEGRATIONS: "1",
-    CONTACT_NOTIFICATION_EMAIL: "leads@redpledge.com",
+    CONTACT_NOTIFICATION_EMAIL: "awais@support.redpledge.tech",
     CONTACT_FROM_EMAIL: "RedPledge <leads@redpledge.com>",
     NEXT_PUBLIC_TURNSTILE_SITE_KEY: "1x00000000000000000000AA",
     NEXT_PUBLIC_CAL_LINK: "redpledge/discovery-call",
-    NEXT_PUBLIC_PLAUSIBLE_DOMAIN: "redpledge.com",
   };
 
   it("validates successfully with mock mode enabled", () => {
     const env = validateEnv(validBaseEnv);
     expect(env.MOCK_INTEGRATIONS).toBe(true);
     expect(env.NODE_ENV).toBe("development");
-    expect(env.CONTACT_NOTIFICATION_EMAIL).toBe("leads@redpledge.com");
+    expect(env.CONTACT_NOTIFICATION_EMAIL).toBe("awais@support.redpledge.tech");
   });
 
   it("throws EnvValidationError with formatted message when URL is invalid", () => {
@@ -49,25 +48,20 @@ describe("Environment Variables Validation (lib/env.ts)", () => {
     }
   });
 
-  it("fails fast in production mode when required secrets are missing without MOCK_INTEGRATIONS", () => {
+  it("allows graceful degradation in production when secrets are not yet configured", () => {
     const prodMissingSecrets = {
       NODE_ENV: "production",
       NEXT_PUBLIC_SITE_URL: "https://redpledge.com",
       MOCK_INTEGRATIONS: "0",
-      CONTACT_NOTIFICATION_EMAIL: "leads@redpledge.com",
+      CONTACT_NOTIFICATION_EMAIL: "awais@support.redpledge.tech",
       CONTACT_FROM_EMAIL: "RedPledge <leads@redpledge.com>",
     };
 
-    expect(() => validateEnv(prodMissingSecrets)).toThrow(EnvValidationError);
-    try {
-      validateEnv(prodMissingSecrets);
-    } catch (err) {
-      const msg = (err as Error).message;
-      expect(msg).toContain("RESEND_API_KEY");
-      expect(msg).toContain("N8N_WEBHOOK_URL");
-      expect(msg).toContain("N8N_WEBHOOK_SECRET");
-      expect(msg).toContain("TURNSTILE_SECRET_KEY");
-    }
+    // Should not crash production startup or request parsing
+    const env = validateEnv(prodMissingSecrets);
+    expect(env.NODE_ENV).toBe("production");
+    expect(env.RESEND_API_KEY).toBeUndefined();
+    expect(env.N8N_WEBHOOK_URL).toBeUndefined();
   });
 
   it("validates successfully in production when all secrets are provided", () => {
@@ -79,7 +73,7 @@ describe("Environment Variables Validation (lib/env.ts)", () => {
       N8N_WEBHOOK_URL: "https://n8n.internal.redpledge.com/webhook/lead",
       N8N_WEBHOOK_SECRET: "strong-secret-key-at-least-8-chars",
       TURNSTILE_SECRET_KEY: "0x4AAAAAAATurnstileSecretKey",
-      CONTACT_NOTIFICATION_EMAIL: "leads@redpledge.com",
+      CONTACT_NOTIFICATION_EMAIL: "awais@support.redpledge.tech",
       CONTACT_FROM_EMAIL: "RedPledge <leads@redpledge.com>",
     };
 

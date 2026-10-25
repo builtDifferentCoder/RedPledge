@@ -1,7 +1,7 @@
 "use client";
 
 import { Calendar, ExternalLink, Loader2 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/Button";
 import {
@@ -20,7 +20,7 @@ export interface CalEmbedProps {
 }
 
 export function CalEmbed({
-  calLink = "redpledge/discovery-call",
+  calLink,
   className,
   initialLoaded = false,
 }: CalEmbedProps) {
@@ -28,8 +28,20 @@ export function CalEmbed({
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
 
-  const cleanLink = calLink.replace(/^\//, "");
-  const calEmbedUrl = `https://cal.com/${cleanLink}?embed=true`;
+  const activeLink =
+    calLink || process.env.NEXT_PUBLIC_CAL_LINK || "redpledge/discovery-call";
+  const cleanLink = activeLink.replace(/^\//, "");
+  const calEmbedUrl = `https://app.cal.com/${cleanLink}?embed=true`;
+
+  useEffect(() => {
+    if (isActivated && isLoading) {
+      // Safety timeout: dismiss loading overlay after 3.5s so iframe is visible even if onLoad event is suppressed by cross-origin policy
+      const timer = setTimeout(() => {
+        setIsLoading(false);
+      }, 3500);
+      return () => clearTimeout(timer);
+    }
+  }, [isActivated, isLoading]);
 
   const handleActivate = () => {
     setIsActivated(true);
@@ -137,17 +149,30 @@ export function CalEmbed({
                 </a>
               </div>
             ) : (
-              <iframe
-                src={calEmbedUrl}
-                title="RedPledge Discovery Call Calendar"
-                className="h-[650px] w-full rounded-md border-0"
-                onLoad={() => setIsLoading(false)}
-                onError={() => {
-                  setIsLoading(false);
-                  setHasError(true);
-                }}
-                data-testid="cal-iframe"
-              />
+              <>
+                <iframe
+                  src={calEmbedUrl}
+                  title="RedPledge Discovery Call Calendar"
+                  className="h-[650px] w-full rounded-md border-0"
+                  allow="camera; microphone; autoplay; fullscreen; payment"
+                  onLoad={() => setIsLoading(false)}
+                  onError={() => {
+                    setIsLoading(false);
+                    setHasError(true);
+                  }}
+                  data-testid="cal-iframe"
+                />
+                <div className="mt-3 text-center sm:hidden">
+                  <a
+                    href={`https://cal.com/${cleanLink}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-maroon font-mono text-xs font-bold underline"
+                  >
+                    Open directly on Cal.com &rarr;
+                  </a>
+                </div>
+              </>
             )}
           </div>
         )}

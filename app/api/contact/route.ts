@@ -6,6 +6,7 @@ import {
   sendLeadEmail,
   sendLeadToN8n,
 } from "@/lib/contact-delivery";
+import { EnvValidationError } from "@/lib/env";
 import { contactRateLimiter } from "@/lib/rate-limiter";
 import { contactFormSchema } from "@/lib/schema/contact";
 import { verifyTurnstileToken } from "@/lib/turnstile";
@@ -147,6 +148,21 @@ export async function POST(request: NextRequest) {
       { status: 200 }
     );
   } catch (unexpectedError) {
+    if (unexpectedError instanceof EnvValidationError) {
+      console.error(
+        "[CONTACT_API] Environment configuration missing in production:",
+        unexpectedError.message
+      );
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            "Lead delivery service is temporarily offline for maintenance. Please email us directly at awais@support.redpledge.tech.",
+        },
+        { status: 502 }
+      );
+    }
+
     // Log unexpected errors securely on server; never leak internal traces to client
     console.error(
       "[CONTACT_API] Unhandled error processing contact submission:",
@@ -156,7 +172,7 @@ export async function POST(request: NextRequest) {
       {
         success: false,
         error:
-          "An unexpected error occurred while processing your inquiry. Please reach us directly at contact@redpledge.com.",
+          "An unexpected error occurred while processing your inquiry. Please reach us directly at awais@support.redpledge.tech.",
       },
       { status: 500 }
     );

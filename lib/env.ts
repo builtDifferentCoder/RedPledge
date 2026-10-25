@@ -14,89 +14,48 @@ export class EnvValidationError extends Error {
   }
 }
 
-export const envSchema = z
-  .object({
-    NODE_ENV: z
-      .enum(["development", "production", "test"])
-      .default("development"),
-    NEXT_PUBLIC_SITE_URL: z
-      .string()
-      .url("NEXT_PUBLIC_SITE_URL must be a valid URL")
-      .default("http://localhost:3000"),
-    MOCK_INTEGRATIONS: z
-      .string()
-      .optional()
-      .transform((val) => val === "1" || val === "true"),
+export const envSchema = z.object({
+  NODE_ENV: z
+    .enum(["development", "production", "test"])
+    .default("development"),
+  NEXT_PUBLIC_SITE_URL: z
+    .string()
+    .url("NEXT_PUBLIC_SITE_URL must be a valid URL")
+    .default("http://localhost:3000"),
+  MOCK_INTEGRATIONS: z
+    .string()
+    .optional()
+    .transform((val) => val === "1" || val === "true"),
 
-    // Resend email delivery
-    RESEND_API_KEY: z.string().optional(),
-    CONTACT_NOTIFICATION_EMAIL: z
-      .string()
-      .email("CONTACT_NOTIFICATION_EMAIL must be a valid email address")
-      .default("leads@redpledge.com"),
-    CONTACT_FROM_EMAIL: z.string().default("RedPledge <leads@redpledge.com>"),
+  // Resend email delivery (optional in dev/prod with graceful fallback)
+  RESEND_API_KEY: z.string().optional(),
+  CONTACT_NOTIFICATION_EMAIL: z
+    .string()
+    .email("CONTACT_NOTIFICATION_EMAIL must be a valid email address")
+    .default("awais@support.redpledge.tech"),
+  CONTACT_FROM_EMAIL: z.string().default("RedPledge <leads@redpledge.com>"),
 
-    // n8n Webhook
-    N8N_WEBHOOK_URL: z
-      .string()
-      .url("N8N_WEBHOOK_URL must be a valid webhook URL")
-      .optional(),
-    N8N_WEBHOOK_SECRET: z
-      .string()
-      .min(8, "N8N_WEBHOOK_SECRET must be at least 8 characters long")
-      .optional(),
+  // n8n Webhook (optional in dev/prod with graceful fallback)
+  N8N_WEBHOOK_URL: z
+    .string()
+    .url("N8N_WEBHOOK_URL must be a valid webhook URL")
+    .optional()
+    .or(z.literal("")),
+  N8N_WEBHOOK_SECRET: z
+    .string()
+    .min(8, "N8N_WEBHOOK_SECRET must be at least 8 characters long")
+    .optional()
+    .or(z.literal("")),
 
-    // Cloudflare Turnstile
-    TURNSTILE_SECRET_KEY: z.string().optional(),
-    NEXT_PUBLIC_TURNSTILE_SITE_KEY: z
-      .string()
-      .default("1x00000000000000000000AA"),
+  // Cloudflare Turnstile
+  TURNSTILE_SECRET_KEY: z.string().optional(),
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: z
+    .string()
+    .default("1x00000000000000000000AA"),
 
-    // Cal.com
-    NEXT_PUBLIC_CAL_LINK: z.string().default("redpledge/discovery-call"),
-
-    // Analytics
-    NEXT_PUBLIC_PLAUSIBLE_DOMAIN: z.string().default("redpledge.com"),
-  })
-  .superRefine((data, ctx) => {
-    const isMock = data.MOCK_INTEGRATIONS || data.NODE_ENV === "test";
-
-    // In production without mocks, enforce integration secrets
-    if (!isMock && data.NODE_ENV === "production") {
-      if (!data.RESEND_API_KEY) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ["RESEND_API_KEY"],
-          message:
-            "RESEND_API_KEY is required in production when MOCK_INTEGRATIONS is not enabled",
-        });
-      }
-      if (!data.N8N_WEBHOOK_URL) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ["N8N_WEBHOOK_URL"],
-          message:
-            "N8N_WEBHOOK_URL is required in production when MOCK_INTEGRATIONS is not enabled",
-        });
-      }
-      if (!data.N8N_WEBHOOK_SECRET) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ["N8N_WEBHOOK_SECRET"],
-          message:
-            "N8N_WEBHOOK_SECRET is required in production when MOCK_INTEGRATIONS is not enabled",
-        });
-      }
-      if (!data.TURNSTILE_SECRET_KEY) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ["TURNSTILE_SECRET_KEY"],
-          message:
-            "TURNSTILE_SECRET_KEY is required in production when MOCK_INTEGRATIONS is not enabled",
-        });
-      }
-    }
-  });
+  // Cal.com
+  NEXT_PUBLIC_CAL_LINK: z.string().default("redpledge/discovery-call"),
+});
 
 export type ValidatedEnv = z.infer<typeof envSchema>;
 
@@ -111,6 +70,19 @@ export function validateEnv(
   if (!result.success) {
     throw new EnvValidationError(result.error);
   }
+
+  // Helpful server-side warning if no delivery integrations are configured in production
+  if (
+    result.data.NODE_ENV === "production" &&
+    !result.data.MOCK_INTEGRATIONS &&
+    !result.data.RESEND_API_KEY &&
+    !result.data.N8N_WEBHOOK_URL
+  ) {
+    console.warn(
+      "[ENV_WARNING] Neither RESEND_API_KEY nor N8N_WEBHOOK_URL is configured in production. Lead submissions will respond with fallback contact info."
+    );
+  }
+
   return result.data;
 }
 
