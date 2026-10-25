@@ -2,12 +2,13 @@ import type { NextConfig } from "next";
 
 const cspHeader = `
   default-src 'self';
-  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://app.cal.com https://plausible.io;
-  style-src 'self' 'unsafe-inline' https://app.cal.com;
-  img-src 'self' data: blob: https:;
+  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://*.cal.com https://cal.com https://app.cal.com;
+  style-src 'self' 'unsafe-inline' https://*.cal.com https://app.cal.com;
+  img-src 'self' data: blob: https: https://*.cal.com https://cal.com;
   font-src 'self' data:;
-  connect-src 'self' https://challenges.cloudflare.com https://plausible.io https://app.cal.com;
-  frame-src 'self' https://challenges.cloudflare.com https://app.cal.com https://cal.com;
+  connect-src 'self' https://challenges.cloudflare.com https://*.cal.com https://cal.com https://app.cal.com https://api.cal.com;
+  frame-src 'self' https://challenges.cloudflare.com https://*.cal.com https://cal.com https://app.cal.com;
+  child-src 'self' https://challenges.cloudflare.com https://*.cal.com https://cal.com https://app.cal.com;
   object-src 'none';
   base-uri 'self';
   form-action 'self';
@@ -36,7 +37,8 @@ export const securityHeaders = [
   },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+    value:
+      'camera=(self "https://app.cal.com" "https://cal.com"), microphone=(self "https://app.cal.com" "https://cal.com"), geolocation=(), browsing-topics=()',
   },
   {
     key: "Content-Security-Policy",

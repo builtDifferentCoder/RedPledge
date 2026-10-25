@@ -50,7 +50,7 @@ export const siteConfig: SiteConfig = SiteConfigSchema.parse({
   description:
     "Engineering robust AI automation, high-performance web applications, mobile platforms, and enterprise software systems.",
   url: "https://redpledge.com",
-  contactEmail: "hello@redpledge.com",
+  contactEmail: "awais@support.redpledge.tech",
   nav: [
     {
       label: "Services",

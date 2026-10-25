@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
+import { siteConfig } from "@/content/site";
 import {
   type ContactFormData,
   contactFormSchema,
@@ -118,7 +119,7 @@ export function ContactForm({
           status: "error",
           message:
             result.error ||
-            "We were unable to process your inquiry. Please try again or reach us directly at contact@redpledge.com.",
+            `We were unable to process your inquiry. Please try again or reach us directly at ${siteConfig.contactEmail}.`,
         });
       }
     } catch {

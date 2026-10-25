@@ -10,9 +10,9 @@ describe("Smoke Test Logic Unit Tests", () => {
       "x-content-type-options": "nosniff",
       "x-frame-options": "DENY",
       "referrer-policy": "strict-origin-when-cross-origin",
-      "permissions-policy": "camera=(), microphone=()",
+      "permissions-policy": "geolocation=()",
       "content-security-policy":
-        "default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://plausible.io https://app.cal.com",
+        "default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://app.cal.com",
       "strict-transport-security":
         "max-age=63072000; includeSubDomains; preload",
     });
@@ -22,11 +22,10 @@ describe("Smoke Test Logic Unit Tests", () => {
     expect(headers.get("referrer-policy")).toContain(
       "strict-origin-when-cross-origin"
     );
-    expect(headers.get("permissions-policy")).toContain("camera=()");
+    expect(headers.get("permissions-policy")).toContain("geolocation=()");
     expect(headers.get("content-security-policy")).toContain(
       "challenges.cloudflare.com"
     );
-    expect(headers.get("content-security-policy")).toContain("plausible.io");
     expect(headers.get("content-security-policy")).toContain("app.cal.com");
     expect(headers.get("strict-transport-security")).toContain(
       "max-age=63072000"

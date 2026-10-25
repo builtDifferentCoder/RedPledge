@@ -31,11 +31,10 @@ describe("Security Headers & CSP Verification", () => {
     expect(headerMap.get("referrer-policy")).toBe(
       "strict-origin-when-cross-origin"
     );
-    expect(headerMap.get("permissions-policy")).toContain("camera=()");
-    expect(headerMap.get("permissions-policy")).toContain("microphone=()");
+    expect(headerMap.get("permissions-policy")).toContain("geolocation=()");
   });
 
-  it("configures a strict Content Security Policy allowing Turnstile, Cal.com, and Plausible", () => {
+  it("configures a strict Content Security Policy allowing Turnstile and Cal.com", () => {
     const csp = securityHeaders.find(
       (h) => h.key === "Content-Security-Policy"
     )?.value;
@@ -54,8 +53,9 @@ describe("Security Headers & CSP Verification", () => {
     // Cal.com embed
     expect(csp).toContain("https://app.cal.com");
     expect(csp).toContain("https://cal.com");
+    expect(csp).toContain("https://*.cal.com");
 
-    // Plausible analytics
-    expect(csp).toContain("https://plausible.io");
+    // Plausible analytics should NOT be in CSP
+    expect(csp).not.toContain("https://plausible.io");
   });
 });

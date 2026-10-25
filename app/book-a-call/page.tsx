@@ -67,7 +67,7 @@ export default function BookCallPage() {
           </div>
 
           <div className="mx-auto max-w-3xl">
-            <CalEmbed initialLoaded={false} />
+            <CalEmbed initialLoaded={true} />
           </div>
         </Container>
       </Section>

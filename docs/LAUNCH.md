@@ -37,20 +37,19 @@ Configure the build and framework settings:
 
 Configure these environment variables in **Vercel Project Settings > Environment Variables**:
 
-| Variable Name                    | Environments                     | Source / Where to Get It                                                                 | Required in Prod?     | Client / Server | Example Value                                                        |
-| -------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------- | --------------------- | --------------- | -------------------------------------------------------------------- |
-| `NODE_ENV`                       | Production, Preview, Development | Managed automatically by Vercel (`production` or `development`)                          | System Managed        | Server          | `production`                                                         |
-| `NEXT_PUBLIC_SITE_URL`           | Production, Preview, Development | The canonical public domain for the environment                                          | **Yes**               | Client & Server | `https://redpledge.com` (Prod)<br>`https://$VERCEL_URL` (Preview)    |
-| `MOCK_INTEGRATIONS`              | Development, CI, Test            | Set to `0` or omit in Production. Set to `1` in local test/preview to stub external APIs | **No** (Omit in Prod) | Server          | `0` (Prod)<br>`1` (Dev/CI)                                           |
-| `RESEND_API_KEY`                 | Production, Preview              | [Resend Dashboard](https://resend.com/api-keys) > Create API Key                         | **Yes** (in Prod)     | Server only     | `re_1234567890abcdef...`                                             |
-| `CONTACT_NOTIFICATION_EMAIL`     | Production, Preview, Development | Internal agency email inbox to receive inbound client notifications                      | **Yes**               | Server only     | `leads@redpledge.tech`                                               |
-| `CONTACT_FROM_EMAIL`             | Production, Preview, Development | Verified sending identity configured in Resend Domains                                   | **Yes**               | Server only     | `RedPledge <leads@redpledge.com>`                                    |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Production, Preview, Development | [Cloudflare Dashboard](https://dash.cloudflare.com/) > Turnstile > Sites                 | **Yes**               | Client & Server | `0x4AAAAAA...` (Prod)<br>`1x00000000000000000000AA` (Dev)            |
-| `TURNSTILE_SECRET_KEY`           | Production, Preview              | Cloudflare Turnstile Site Settings > Secret Key                                          | **Yes** (in Prod)     | Server only     | `0x4AAAAAA...` (Prod)<br>`1x0000000000000000000000000000000AA` (Dev) |
-| `N8N_WEBHOOK_URL`                | Production, Preview              | n8n Workflow Webhook Trigger Node > Production URL                                       | **Yes** (in Prod)     | Server only     | `https://automation.redpledge.tech/webhook/lead`                     |
-| `N8N_WEBHOOK_SECRET`             | Production, Preview              | Generated cryptographic secret (32+ chars) used for HMAC-SHA256 signature verification   | **Yes** (in Prod)     | Server only     | `9f8e7d6c5b4a3210fedcba9876543210...`                                |
-| `NEXT_PUBLIC_CAL_LINK`           | Production, Preview, Development | [Cal.com](https://cal.com) > Event Types > Link slug                                     | **Yes**               | Client & Server | `redpledge/discovery-call`                                           |
-| `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`   | Production, Preview, Development | [Plausible Dashboard](https://plausible.io) > Add Website domain                         | **Yes**               | Client & Server | `redpledge.com`                                                      |
+| Variable Name                    | Environments                     | Source / Where to Get It                                                                 | Required in Prod?                        | Client / Server | Example Value                                                        |
+| -------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------- | --------------- | -------------------------------------------------------------------- |
+| `NODE_ENV`                       | Production, Preview, Development | Managed automatically by Vercel (`production` or `development`)                          | System Managed                           | Server          | `production`                                                         |
+| `NEXT_PUBLIC_SITE_URL`           | Production, Preview, Development | The canonical public domain for the environment                                          | **Yes**                                  | Client & Server | `https://redpledge.com` (Prod)<br>`https://$VERCEL_URL` (Preview)    |
+| `MOCK_INTEGRATIONS`              | Development, CI, Test            | Set to `0` or omit in Production. Set to `1` in local test/preview to stub external APIs | **No** (Omit in Prod)                    | Server          | `0` (Prod)<br>`1` (Dev/CI)                                           |
+| `RESEND_API_KEY`                 | Production, Preview              | [Resend Dashboard](https://resend.com/api-keys) > Create API Key                         | Recommended (optional fallback to n8n)   | Server only     | `re_1234567890abcdef...`                                             |
+| `CONTACT_NOTIFICATION_EMAIL`     | Production, Preview, Development | Internal agency email inbox to receive inbound client notifications                      | **Yes**                                  | Server only     | `awais@support.redpledge.tech`                                       |
+| `CONTACT_FROM_EMAIL`             | Production, Preview, Development | Verified sending identity configured in Resend Domains                                   | **Yes**                                  | Server only     | `RedPledge <leads@redpledge.com>`                                    |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Production, Preview, Development | [Cloudflare Dashboard](https://dash.cloudflare.com/) > Turnstile > Sites                 | **Yes**                                  | Client & Server | `0x4AAAAAA...` (Prod)<br>`1x00000000000000000000AA` (Dev)            |
+| `TURNSTILE_SECRET_KEY`           | Production, Preview              | Cloudflare Turnstile Site Settings > Secret Key                                          | Recommended (grace period fallback)      | Server only     | `0x4AAAAAA...` (Prod)<br>`1x0000000000000000000000000000000AA` (Dev) |
+| `N8N_WEBHOOK_URL`                | Production, Preview              | n8n Workflow Webhook Trigger Node > Production URL                                       | Recommended (optional fallback to email) | Server only     | `https://automation.redpledge.tech/webhook/lead`                     |
+| `N8N_WEBHOOK_SECRET`             | Production, Preview              | Generated cryptographic secret (32+ chars) used for HMAC-SHA256 signature verification   | Optional                                 | Server only     | `9f8e7d6c5b4a3210fedcba9876543210...`                                |
+| `NEXT_PUBLIC_CAL_LINK`           | Production, Preview, Development | [Cal.com](https://cal.com) > Event Types > Link slug                                     | **Yes**                                  | Client & Server | `redpledge/discovery-call`                                           |
 
 ---
 
@@ -81,7 +80,7 @@ Vercel automatically issues and auto-renews free Let's Encrypt SSL certificates 
 
 ## 4. WWW Canonical Redirect
 
-To prevent duplicate content penalties in Google Search and unify analytics:
+To prevent duplicate content penalties in Google Search and unify traffic:
 
 1. In Vercel **Settings > Domains**, locate `www.redpledge.com`.
 2. Click **Edit** and choose **Redirect to redpledge.com**.
@@ -126,14 +125,13 @@ To prevent duplicate content penalties in Google Search and unify analytics:
 
 ---
 
-## 6. Plausible Privacy-Friendly Analytics Setup
+## 6. Cal.com Direct Booking Setup
 
-### Zero-Cookie Guarantee
-
-- **Script Location**: `components/analytics/PlausibleAnalytics.tsx` rendered non-blocking in `app/layout.tsx`.
-- **Loading Strategy**: `strategy="lazyOnload"` + `defer`. The analytics script is fetched during browser idle time and never delays FCP, LCP, or TBT.
-- **Cookie-Free & GDPR-Compliant**: Plausible uses a rotating daily cryptographic hash (`hash(daily_salt + website_domain + ip_address + user_agent)`).
-- **No Cookie Consent Banner Needed**: Because no cookies, local storage, or personal identifiable information (PII) are stored, no cookie consent banner or GDPR opt-in modal is required by law.
+- **Component Location**: `components/contact/CalEmbed.tsx`.
+- **Target Link**: `NEXT_PUBLIC_CAL_LINK` (default `redpledge/discovery-call`).
+- **Embedding URL**: Direct embed via `https://app.cal.com/${cleanLink}?embed=true`.
+- **Security Policy (CSP)**: `frame-src`, `child-src`, `connect-src`, and `script-src` allow `https://*.cal.com https://cal.com https://app.cal.com`.
+- **Fallback Guarantee**: Includes automatic fallback link `Book directly on Cal.com` if third-party browser cookie isolation prevents inline frame rendering.
 
 ---
 
@@ -143,7 +141,7 @@ Before announcing the commercial launch:
 
 - [ ] **Privacy Policy (`/privacy`)**:
   - Replace agency placeholder corporate addresses with legal registered entity name and jurisdiction.
-  - Review and confirm data processors list (Resend, n8n, Cloudflare Turnstile, Plausible, Cal.com).
+  - Review and confirm data processors list (Resend, n8n, Cloudflare Turnstile, Cal.com).
 - [ ] **Terms of Service (`/terms`)**:
   - Review governing law jurisdiction and dispute arbitration clauses with legal counsel.
   - Confirm intellectual property transfer warranties and limitation of liability caps.
@@ -153,7 +151,7 @@ Before announcing the commercial launch:
     if (process.env.NODE_ENV === "production") return null;
     ```
 - [ ] **Email Channel Verification**:
-  - Send a test lead through `/contact` to confirm notification delivery to `CONTACT_NOTIFICATION_EMAIL`.
+  - Send a test lead through `/contact` to confirm notification delivery to `awais@support.redpledge.tech`.
 
 ---
 

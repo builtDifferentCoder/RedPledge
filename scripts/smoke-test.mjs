@@ -117,8 +117,8 @@ function checkSecurityHeaders(headers) {
     },
     {
       name: "permissions-policy",
-      expected: "camera=(), microphone=()",
-      validate: (v) => v.includes("camera=()") && v.includes("microphone=()"),
+      expected: "geolocation=()",
+      validate: (v) => v.includes("geolocation=()"),
     },
     {
       name: "content-security-policy",
@@ -126,7 +126,6 @@ function checkSecurityHeaders(headers) {
       validate: (v) =>
         v.includes("default-src 'self'") &&
         v.includes("challenges.cloudflare.com") &&
-        v.includes("plausible.io") &&
         v.includes("app.cal.com"),
     },
   ];
