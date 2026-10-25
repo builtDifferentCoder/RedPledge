@@ -44,7 +44,11 @@ export async function sendLeadEmail(
   const env = getEnv();
 
   // Mock mode for local testing, E2E, and CI
-  if (env.MOCK_INTEGRATIONS || env.NODE_ENV === "test") {
+  if (
+    env.MOCK_INTEGRATIONS ||
+    env.NODE_ENV === "test" ||
+    (env.NODE_ENV === "development" && !env.RESEND_API_KEY)
+  ) {
     if (process.env.TEST_MOCK_RESEND_FAIL === "true") {
       return {
         success: false,
@@ -124,7 +128,12 @@ export async function sendLeadToN8n(
   const env = getEnv();
 
   // Mock mode for local testing, E2E, and CI
-  if (env.MOCK_INTEGRATIONS || env.NODE_ENV === "test") {
+  if (
+    env.MOCK_INTEGRATIONS ||
+    env.NODE_ENV === "test" ||
+    (env.NODE_ENV === "development" &&
+      (!env.N8N_WEBHOOK_URL || !env.N8N_WEBHOOK_SECRET))
+  ) {
     if (process.env.TEST_MOCK_N8N_FAIL === "true") {
       return {
         success: false,

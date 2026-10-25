@@ -33,7 +33,9 @@ export const envSchema = z.object({
     .string()
     .email("CONTACT_NOTIFICATION_EMAIL must be a valid email address")
     .default("awais@support.redpledge.tech"),
-  CONTACT_FROM_EMAIL: z.string().default("RedPledge <leads@redpledge.com>"),
+  CONTACT_FROM_EMAIL: z
+    .string()
+    .default("RedPledge <awais@support.redpledge.tech>"),
 
   // n8n Webhook (optional in dev/prod with graceful fallback)
   N8N_WEBHOOK_URL: z

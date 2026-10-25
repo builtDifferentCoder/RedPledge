@@ -26,6 +26,9 @@ export function Footer() {
                 accessibleName={`${siteConfig.name} logo`}
                 className="brightness-0 invert"
               />
+              <span className="font-display text-paper text-2xl font-black tracking-tight">
+                RedPledge
+              </span>
             </Link>
             <p className="font-body text-paper/80 max-w-md text-base">
               {siteConfig.description}

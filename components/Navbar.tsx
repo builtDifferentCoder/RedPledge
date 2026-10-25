@@ -10,18 +10,24 @@ import { Container } from "./ui/Container";
 export function Navbar() {
   return (
     <header className="border-ink bg-paper sticky top-0 z-40 w-full border-b-[2.5px]">
-      <Container size="lg" className="flex h-20 items-center justify-between">
+      <Container
+        size="lg"
+        className="flex h-16 items-center justify-between sm:h-20"
+      >
         <Link
           href="/"
-          className="group focus-visible:outline-ink flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="group focus-visible:outline-ink flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 sm:gap-3"
           aria-label={`${siteConfig.name} - Home`}
         >
           <Logo
             variant="full"
-            size={36}
+            size={32}
             accessibleName={`${siteConfig.name} logo`}
-            className="transition-transform group-hover:scale-105"
+            className="transition-transform group-hover:scale-105 sm:h-9 sm:w-9"
           />
+          <span className="font-display text-ink text-xl font-black tracking-tight sm:text-2xl">
+            RedPledge
+          </span>
         </Link>
 
         {/* Desktop Navigation */}

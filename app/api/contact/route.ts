@@ -59,6 +59,10 @@ export async function POST(request: NextRequest) {
     // 4. Validate payload against shared Zod schema
     const parseResult = contactFormSchema.safeParse(rawBody);
     if (!parseResult.success) {
+      console.warn(
+        "[CONTACT_API] 400 Bad Request - Validation failed:",
+        JSON.stringify(parseResult.error.flatten().fieldErrors)
+      );
       return NextResponse.json(
         {
           success: false,

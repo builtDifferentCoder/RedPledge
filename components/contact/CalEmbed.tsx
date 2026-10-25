@@ -31,7 +31,7 @@ export function CalEmbed({
   const activeLink =
     calLink || process.env.NEXT_PUBLIC_CAL_LINK || "redpledge/discovery-call";
   const cleanLink = activeLink.replace(/^\//, "");
-  const calEmbedUrl = `https://app.cal.com/${cleanLink}?embed=true`;
+  const calEmbedUrl = `https://cal.com/${cleanLink}?embed=true`;
 
   useEffect(() => {
     if (isActivated && isLoading) {
