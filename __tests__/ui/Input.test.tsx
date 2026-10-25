@@ -20,8 +20,8 @@ describe("Input Component", () => {
     expect(input).toBeInTheDocument();
     expect(input).toHaveAttribute("placeholder", "you@domain.com");
 
-    await user.type(input, "test@redpledge.com");
-    expect(input).toHaveValue("test@redpledge.com");
+    await user.type(input, "test@redpledge.tech");
+    expect(input).toHaveValue("test@redpledge.tech");
   });
 
   it("sets aria-invalid and error styling when error is true", () => {

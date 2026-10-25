@@ -28,7 +28,7 @@ Configure the build and framework settings:
 
 ### Step 1.3: Branching & Deployments
 
-- **Production Branch**: Set to `main`. Every pull request merged into `main` automatically triggers a zero-downtime Production Deployment assigned to `redpledge.com`.
+- **Production Branch**: Set to `main`. Every pull request merged into `main` automatically triggers a zero-downtime Production Deployment assigned to `redpledge.tech`.
 - **Preview Deployments**: Automatically enabled on all GitHub Pull Requests. Vercel comments on each PR with an isolated preview URL (`redpledge-git-<branch>-builtdifferentcoder.vercel.app`).
 
 ---
@@ -40,11 +40,11 @@ Configure these environment variables in **Vercel Project Settings > Environment
 | Variable Name                    | Environments                     | Source / Where to Get It                                                                 | Required in Prod?                        | Client / Server | Example Value                                                        |
 | -------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------- | --------------- | -------------------------------------------------------------------- |
 | `NODE_ENV`                       | Production, Preview, Development | Managed automatically by Vercel (`production` or `development`)                          | System Managed                           | Server          | `production`                                                         |
-| `NEXT_PUBLIC_SITE_URL`           | Production, Preview, Development | The canonical public domain for the environment                                          | **Yes**                                  | Client & Server | `https://redpledge.com` (Prod)<br>`https://$VERCEL_URL` (Preview)    |
+| `NEXT_PUBLIC_SITE_URL`           | Production, Preview, Development | The canonical public domain for the environment                                          | **Yes**                                  | Client & Server | `https://redpledge.tech` (Prod)<br>`https://$VERCEL_URL` (Preview)   |
 | `MOCK_INTEGRATIONS`              | Development, CI, Test            | Set to `0` or omit in Production. Set to `1` in local test/preview to stub external APIs | **No** (Omit in Prod)                    | Server          | `0` (Prod)<br>`1` (Dev/CI)                                           |
 | `RESEND_API_KEY`                 | Production, Preview              | [Resend Dashboard](https://resend.com/api-keys) > Create API Key                         | Recommended (optional fallback to n8n)   | Server only     | `re_1234567890abcdef...`                                             |
 | `CONTACT_NOTIFICATION_EMAIL`     | Production, Preview, Development | Internal agency email inbox to receive inbound client notifications                      | **Yes**                                  | Server only     | `awais@support.redpledge.tech`                                       |
-| `CONTACT_FROM_EMAIL`             | Production, Preview, Development | Verified sending identity configured in Resend Domains                                   | **Yes**                                  | Server only     | `RedPledge <leads@redpledge.com>`                                    |
+| `CONTACT_FROM_EMAIL`             | Production, Preview, Development | Verified sending identity configured in Resend Domains                                   | **Yes**                                  | Server only     | `RedPledge <leads@redpledge.tech>`                                   |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Production, Preview, Development | [Cloudflare Dashboard](https://dash.cloudflare.com/) > Turnstile > Sites                 | **Yes**                                  | Client & Server | `0x4AAAAAA...` (Prod)<br>`1x00000000000000000000AA` (Dev)            |
 | `TURNSTILE_SECRET_KEY`           | Production, Preview              | Cloudflare Turnstile Site Settings > Secret Key                                          | Recommended (grace period fallback)      | Server only     | `0x4AAAAAA...` (Prod)<br>`1x0000000000000000000000000000000AA` (Dev) |
 | `N8N_WEBHOOK_URL`                | Production, Preview              | n8n Workflow Webhook Trigger Node > Production URL                                       | Recommended (optional fallback to email) | Server only     | `https://automation.redpledge.tech/webhook/lead`                     |
@@ -59,22 +59,22 @@ Configure these environment variables in **Vercel Project Settings > Environment
 
 In the Vercel Dashboard, go to **Settings > Domains** and add:
 
-1. `redpledge.com`
-2. `www.redpledge.com`
+1. `redpledge.tech`
+2. `www.redpledge.tech`
 
 ### Step 3.2: Configure DNS Records at Domain Registrar
 
 Add the following DNS records at your registrar or DNS provider (e.g. Cloudflare, Namecheap, Route 53):
 
-| Type      | Name / Host              | Target / Value         | TTL           | Note                                      |
-| --------- | ------------------------ | ---------------------- | ------------- | ----------------------------------------- |
-| **A**     | `@` (or `redpledge.com`) | `76.76.21.21`          | Auto (or 300) | Points apex to Vercel global Anycast edge |
-| **CNAME** | `www`                    | `cname.vercel-dns.com` | Auto (or 300) | Points `www` subdomain to Vercel DNS      |
-| **TXT**   | `@`                      | `_vercel=...`          | Auto          | Added if required for domain verification |
+| Type      | Name / Host               | Target / Value         | TTL           | Note                                      |
+| --------- | ------------------------- | ---------------------- | ------------- | ----------------------------------------- |
+| **A**     | `@` (or `redpledge.tech`) | `76.76.21.21`          | Auto (or 300) | Points apex to Vercel global Anycast edge |
+| **CNAME** | `www`                     | `cname.vercel-dns.com` | Auto (or 300) | Points `www` subdomain to Vercel DNS      |
+| **TXT**   | `@`                       | `_vercel=...`          | Auto          | Added if required for domain verification |
 
 ### Step 3.3: SSL / TLS Certificate
 
-Vercel automatically issues and auto-renews free Let's Encrypt SSL certificates for both `redpledge.com` and `www.redpledge.com` as soon as DNS propagation is verified.
+Vercel automatically issues and auto-renews free Let's Encrypt SSL certificates for both `redpledge.tech` and `www.redpledge.tech` as soon as DNS propagation is verified.
 
 ---
 
@@ -82,10 +82,10 @@ Vercel automatically issues and auto-renews free Let's Encrypt SSL certificates 
 
 To prevent duplicate content penalties in Google Search and unify traffic:
 
-1. In Vercel **Settings > Domains**, locate `www.redpledge.com`.
-2. Click **Edit** and choose **Redirect to redpledge.com**.
+1. In Vercel **Settings > Domains**, locate `www.redpledge.tech`.
+2. Click **Edit** and choose **Redirect to redpledge.tech**.
 3. Select **Status Code: 308 Permanent Redirect**.
-4. Result: Any user or bot visiting `https://www.redpledge.com/any/path` is redirected with HTTP 308 to `https://redpledge.com/any/path`.
+4. Result: Any user or bot visiting `https://www.redpledge.tech/any/path` is redirected with HTTP 308 to `https://redpledge.tech/any/path`.
 
 ---
 
@@ -94,7 +94,7 @@ To prevent duplicate content penalties in Google Search and unify traffic:
 ### Step 5.1: Property Verification
 
 1. Open [Google Search Console](https://search.google.com/search-console).
-2. Choose **Domain** property and enter `redpledge.com`.
+2. Choose **Domain** property and enter `redpledge.tech`.
 3. Copy the TXT verification record provided by Google (e.g., `google-site-verification=...`).
 4. Add the record at your DNS registrar:
    - **Type**: `TXT`
@@ -106,22 +106,22 @@ To prevent duplicate content penalties in Google Search and unify traffic:
 
 1. In Google Search Console, navigate to **Sitemaps** in the left sidebar.
 2. Under **Add a new sitemap**, enter:
-   `https://redpledge.com/sitemap.xml`
+   `https://redpledge.tech/sitemap.xml`
 3. Click **Submit**.
 4. Verify status displays **Success** with valid discovered URLs (`/`, `/services`, `/services/*`, `/work`, `/about`, `/contact`, `/privacy`, `/terms`).
 
 ### Step 5.3: Robots.txt & URL Inspection
 
-- Confirm `https://redpledge.com/robots.txt` responds with:
+- Confirm `https://redpledge.tech/robots.txt` responds with:
   ```text
   User-Agent: *
   Allow: /
   Disallow: /api/
   Disallow: /styleguide
 
-  Sitemap: https://redpledge.com/sitemap.xml
+  Sitemap: https://redpledge.tech/sitemap.xml
   ```
-- Use Search Console's **URL Inspection Tool** to inspect `https://redpledge.com` and request indexing.
+- Use Search Console's **URL Inspection Tool** to inspect `https://redpledge.tech` and request indexing.
 
 ---
 
@@ -205,7 +205,7 @@ Following every deployment, the GitHub Actions smoke test workflow ([.github/wor
 ### Manual Triggering:
 
 ```bash
-gh workflow run smoke.yml -f url=https://redpledge.com
+gh workflow run smoke.yml -f url=https://redpledge.tech
 ```
 
 ### Automated Failure Alerting:
@@ -247,5 +247,5 @@ To permanently reconcile Git history after an emergency rollback:
 4. Verify that CI passes and triggers a clean production deployment.
 5. Re-run post-deploy smoke tests:
    ```bash
-   gh workflow run smoke.yml -f url=https://redpledge.com
+   gh workflow run smoke.yml -f url=https://redpledge.tech
    ```

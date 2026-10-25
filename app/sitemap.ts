@@ -5,7 +5,10 @@ import { siteConfig } from "@/content/site";
 import { getAllWorkEntries } from "@/content/work";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteConfig.url.replace(/\/$/, "");
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url).replace(
+    /\/$/,
+    ""
+  );
   const currentDate = new Date();
 
   // Core static routes

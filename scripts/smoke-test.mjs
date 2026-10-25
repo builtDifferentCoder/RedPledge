@@ -14,7 +14,7 @@ const targetUrl = (
   process.argv[2] ||
   process.env.DEPLOY_URL ||
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://redpledge.com"
+  "https://redpledge.tech"
 ).replace(/\/$/, "");
 
 console.log(`\n🔍 Starting post-deploy smoke test against: ${targetUrl}`);

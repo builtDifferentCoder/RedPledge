@@ -172,7 +172,7 @@ export default function Image() {
             fontFamily: "monospace",
           }}
         >
-          redpledge.com
+          redpledge.tech
         </div>
       </div>
     </div>,

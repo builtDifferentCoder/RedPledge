@@ -168,7 +168,7 @@ export default async function Image({
             fontFamily: "monospace",
           }}
         >
-          redpledge.com/work
+          redpledge.tech/work
         </div>
       </div>
     </div>,

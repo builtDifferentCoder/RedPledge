@@ -7,7 +7,7 @@ on:
       url:
         description: "Target URL to run smoke test against"
         required: true
-        default: "https://redpledge.com"
+        default: "https://redpledge.tech"
 
 permissions:
   contents: read
@@ -32,7 +32,7 @@ jobs:
       - name: Resolve Target URL
         id: target
         run: |
-          TARGET="${{ inputs.url || github.event.deployment_status.target_url || 'https://redpledge.com' }}"
+          TARGET="${{ inputs.url || github.event.deployment_status.target_url || 'https://redpledge.tech' }}"
           echo "url=$TARGET" >> $GITHUB_OUTPUT
           echo "Target deployment URL: $TARGET"
 
