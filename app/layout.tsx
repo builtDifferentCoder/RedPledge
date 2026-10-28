@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   icons: {
-    icon: "/brand/redledge-mark.svg",
+    icon: "/brand/redPledge-mark.png",
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
