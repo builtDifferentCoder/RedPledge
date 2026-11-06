@@ -3,6 +3,8 @@ import path from "node:path";
 
 import matter from "gray-matter";
 
+import { SHOW_UNVERIFIED_CLAIMS } from "@/lib/claims-config";
+
 import { type WorkEntry, WorkFrontmatterSchema } from "./schema";
 
 export * from "./schema";
@@ -27,12 +29,15 @@ export function shouldIncludeDrafts(): boolean {
  */
 export function getAllWorkEntries(options?: {
   includeDrafts?: boolean;
+  includeUnverified?: boolean;
 }): WorkEntry[] {
   if (!fs.existsSync(WORK_DIRECTORY)) {
     return [];
   }
 
   const includeDrafts = options?.includeDrafts ?? shouldIncludeDrafts();
+  const includeUnverified =
+    options?.includeUnverified ?? SHOW_UNVERIFIED_CLAIMS;
   const fileNames = fs
     .readdirSync(WORK_DIRECTORY)
     .filter((file) => file.endsWith(".mdx") || file.endsWith(".md"));
@@ -41,6 +46,12 @@ export function getAllWorkEntries(options?: {
 
   for (const fileName of fileNames) {
     const slug = fileName.replace(/\.mdx?$/, "");
+
+    // {{VERIFY}} Unconfirmed client case study (Nexus Health Systems) hidden pending verification
+    if (!includeUnverified && slug === "nexus-health-portal") {
+      continue;
+    }
+
     const fullPath = path.join(WORK_DIRECTORY, fileName);
     const fileContents = fs.readFileSync(fullPath, "utf8");
 
@@ -65,8 +76,13 @@ export function getAllWorkEntries(options?: {
 /**
  * Returns strictly published work entries (draft: false), regardless of preview env flags.
  */
-export function getPublishedWorkEntries(): WorkEntry[] {
-  return getAllWorkEntries({ includeDrafts: false });
+export function getPublishedWorkEntries(options?: {
+  includeUnverified?: boolean;
+}): WorkEntry[] {
+  return getAllWorkEntries({
+    includeDrafts: false,
+    includeUnverified: options?.includeUnverified,
+  });
 }
 
 /**
@@ -74,8 +90,16 @@ export function getPublishedWorkEntries(): WorkEntry[] {
  */
 export function getWorkEntryBySlug(
   slug: string,
-  options?: { includeDrafts?: boolean }
+  options?: { includeDrafts?: boolean; includeUnverified?: boolean }
 ): WorkEntry | undefined {
+  const includeUnverified =
+    options?.includeUnverified ?? SHOW_UNVERIFIED_CLAIMS;
+
+  // {{VERIFY}} Unconfirmed client case study (Nexus Health Systems) hidden pending verification
+  if (!includeUnverified && slug === "nexus-health-portal") {
+    return undefined;
+  }
+
   const includeDrafts = options?.includeDrafts ?? shouldIncludeDrafts();
   const filePathMdx = path.join(WORK_DIRECTORY, `${slug}.mdx`);
   const filePathMd = path.join(WORK_DIRECTORY, `${slug}.md`);
@@ -110,6 +134,7 @@ export function getWorkEntryBySlug(
  */
 export function getAllWorkSlugs(options?: {
   includeDrafts?: boolean;
+  includeUnverified?: boolean;
 }): string[] {
   return getAllWorkEntries(options).map((entry) => entry.slug);
 }
@@ -131,7 +156,7 @@ export function getHomepageSelectedWork() {
     const outcomeMetric =
       typeof entry.outcome === "string"
         ? entry.outcome
-        : entry.outcome?.metric || "Verified Production Impact";
+        : entry.outcome?.metric || "Production Impact";
 
     return {
       slug: entry.slug,

@@ -63,7 +63,7 @@ export default function WorkOverviewPage() {
                 Production Deliverables
               </Badge>
               <Sticker variant="mint" tilt="slight-left">
-                Verified Outcomes
+                Production Outcomes
               </Sticker>
             </div>
 

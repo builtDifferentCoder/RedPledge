@@ -14,9 +14,12 @@ export function ProofSection({ proof }: ProofSectionProps) {
     proof?.testimonials && proof.testimonials.length > 0
   );
   const hasMetrics = Boolean(proof?.metrics && proof.metrics.length > 0);
+  const hasTrustSignals = Boolean(
+    proof?.trustSignals && proof.trustSignals.length > 0
+  );
 
   // Honesty rule: With empty data it must not render at all.
-  if (!hasTestimonials && !hasMetrics) {
+  if (!hasTestimonials && !hasMetrics && !hasTrustSignals) {
     return null;
   }
 
@@ -38,7 +41,34 @@ export function ProofSection({ proof }: ProofSectionProps) {
           </p>
         </div>
 
-        {/* Metrics Grid */}
+        {/* Factual Non-Numeric Trust Signals (active when unverified metrics are hidden) */}
+        {hasTrustSignals && (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {proof.trustSignals?.map((signal) => (
+              <Card
+                key={signal.title}
+                variant={signal.accentVariant}
+                className="flex flex-col justify-between"
+              >
+                <CardHeader>
+                  <div className="mb-3 flex items-center justify-between">
+                    <Badge variant="maroon" pill>
+                      {signal.badge}
+                    </Badge>
+                  </div>
+                  <CardTitle className="font-display text-ink text-xl font-bold">
+                    {signal.title}
+                  </CardTitle>
+                  <p className="font-body text-ink/85 mt-2 text-sm leading-relaxed">
+                    {signal.description}
+                  </p>
+                </CardHeader>
+              </Card>
+            ))}
+          </div>
+        )}
+
+        {/* {{VERIFY}} Metrics Grid (Hidden unless SHOW_UNVERIFIED_CLAIMS is true) */}
         {hasMetrics && (
           <div className="mb-12 grid grid-cols-1 gap-6 sm:grid-cols-3">
             {proof.metrics.map((m) => (
@@ -64,7 +94,7 @@ export function ProofSection({ proof }: ProofSectionProps) {
           </div>
         )}
 
-        {/* Testimonials */}
+        {/* {{VERIFY}} Testimonials (Hidden unless SHOW_UNVERIFIED_CLAIMS is true) */}
         {hasTestimonials && (
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             {proof.testimonials.map((t) => (
