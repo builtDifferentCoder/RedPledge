@@ -8,6 +8,7 @@ import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 import { HeroSection } from "@/components/home/HeroSection";
 import { HowWeWorkSection } from "@/components/home/HowWeWorkSection";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
+import { OfferSection } from "@/components/home/OfferSection";
 import { ProofSection } from "@/components/home/ProofSection";
 import { RotatingWord } from "@/components/home/RotatingWord";
 import { SelectedWorkSection } from "@/components/home/SelectedWorkSection";
@@ -68,6 +69,27 @@ describe("Homepage Sections Unit Tests", () => {
 
       for (const sticker of homeContent.hero.stickers) {
         expect(screen.getByText(sticker.text)).toBeInTheDocument();
+      }
+
+      for (const flow of homeContent.hero.exampleWorkflows) {
+        expect(screen.getByText(flow.title)).toBeInTheDocument();
+      }
+    });
+  });
+
+  describe("OfferSection", () => {
+    it("renders sprint offer deliverables, {{PRICE}} placeholder, and how it works steps", () => {
+      render(<OfferSection offer={homeContent.sprintOffer} />);
+
+      expect(
+        screen.getByRole("heading", { name: homeContent.sprintOffer.title })
+      ).toBeInTheDocument();
+      expect(screen.getByText("{{PRICE}}")).toBeInTheDocument();
+      for (const item of homeContent.sprintOffer.deliverables) {
+        expect(screen.getByText(item.title)).toBeInTheDocument();
+      }
+      for (const step of homeContent.sprintOffer.howItWorks) {
+        expect(screen.getByText(step.title)).toBeInTheDocument();
       }
     });
   });
