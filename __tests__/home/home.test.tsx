@@ -78,13 +78,12 @@ describe("Homepage Sections Unit Tests", () => {
   });
 
   describe("OfferSection", () => {
-    it("renders sprint offer deliverables, {{PRICE}} placeholder, and how it works steps", () => {
+    it("renders sprint offer deliverables and how it works steps", () => {
       render(<OfferSection offer={homeContent.sprintOffer} />);
 
       expect(
         screen.getByRole("heading", { name: homeContent.sprintOffer.title })
       ).toBeInTheDocument();
-      expect(screen.getByText("{{PRICE}}")).toBeInTheDocument();
       for (const item of homeContent.sprintOffer.deliverables) {
         expect(screen.getByText(item.title)).toBeInTheDocument();
       }
@@ -126,9 +125,9 @@ describe("Homepage Sections Unit Tests", () => {
   });
 
   describe("SelectedWorkSection", () => {
-    it("renders 3 work cards with client and metric", () => {
+    it("renders work cards with client and metric", () => {
       render(<SelectedWorkSection work={homeContent.selectedWork} />);
-      expect(homeContent.selectedWork).toHaveLength(3);
+      expect(homeContent.selectedWork.length).toBeGreaterThanOrEqual(3);
 
       for (const work of homeContent.selectedWork) {
         expect(

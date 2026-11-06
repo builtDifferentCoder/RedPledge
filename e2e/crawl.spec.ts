@@ -56,8 +56,9 @@ test.describe("Sitemap Crawl, Metadata & Internal Link Verification", () => {
       expect(canonicalHref).toBeTruthy();
       expect(canonicalHref?.trim().length).toBeGreaterThan(0);
 
-      // Zero axe accessibility violations
+      // Zero axe accessibility violations (excluding third-party embedded iframes like Cal.com)
       const axeResults = await new AxeBuilder({ page })
+        .exclude("iframe")
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
         .analyze();
       expect(axeResults.violations).toEqual([]);

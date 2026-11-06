@@ -44,7 +44,7 @@ export function SelectedWorkSection({ work }: SelectedWorkSectionProps) {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {work.map((item) => (
             <Card
               key={item.slug}
@@ -94,8 +94,9 @@ export function SelectedWorkSection({ work }: SelectedWorkSectionProps) {
 
               <CardFooter className="border-ink/10 border-t pt-4">
                 <Link
-                  href="/work"
+                  href={`/work/${item.slug}`}
                   className="font-display text-ink hover:text-red focus-visible:outline-ink text-sm font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+                  aria-label={`Read case study for ${item.title}`}
                 >
                   Read Case Study →
                 </Link>

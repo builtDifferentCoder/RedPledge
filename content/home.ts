@@ -85,8 +85,8 @@ export const SprintOfferSchema = z.object({
   eyebrow: z.string(),
   title: z.string(),
   description: z.string(),
-  price: z.string(),
-  priceSubtext: z.string(),
+  price: z.string().optional(),
+  priceSubtext: z.string().optional(),
   deliverables: z.array(SprintDeliverableSchema),
   howItWorks: z.array(SprintStepSchema),
 });
@@ -296,9 +296,6 @@ export const homeContent: HomeContent = HomeContentSchema.parse({
     title: "What You Get",
     description:
       "A complete, production-grade automated workflow delivered in five days with zero ongoing maintenance headaches.",
-    price: "{{PRICE}}",
-    priceSubtext:
-      "Fixed price. If the workflow doesn't perform to agreed specification, you don't pay.",
     deliverables: [
       {
         title: "Scoped Workflow",
@@ -441,6 +438,17 @@ export const homeContent: HomeContent = HomeContentSchema.parse({
     },
   ],
   selectedWork: [
+    {
+      slug: "pubmed-researchminer",
+      title: "Biomedical Literature Discovery Platform",
+      client: "PubMed ResearchMiner",
+      category: "AI & Automation",
+      summary:
+        "Modernized a 200KB web prototype into an offline-first mobile app with $0 recurring cloud costs, automated Playwright CI/CD, and real-time contradiction detection.",
+      metric: "0.9s FCP • $0/mo Cost",
+      tags: ["Vite", "IndexedDB", "Cytoscape.js", "Playwright"],
+      cardVariant: "sun",
+    },
     {
       slug: "apex-fintech-pipeline",
       title: "Automated Lending Intake Engine",

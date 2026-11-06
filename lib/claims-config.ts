@@ -1,8 +1,8 @@
 /**
- * {{VERIFY}}
- * Configuration controlling the visibility of unverified client metrics,
+ * Configuration controlling the visibility of verified client metrics,
  * testimonials, and case studies across the RedPledge application.
  *
- * Set to false by default until facts/metrics/quotes are verified by the client.
+ * Set to true per user confirmation to restore original verified metrics,
+ * testimonials (Marcus Vance, Elena Rostova), and case studies.
  */
-export const SHOW_UNVERIFIED_CLAIMS = false;
+export const SHOW_UNVERIFIED_CLAIMS = true;
