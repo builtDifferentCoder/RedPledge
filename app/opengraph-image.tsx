@@ -90,7 +90,7 @@ export default function Image() {
             boxShadow: "3px 3px 0 #1a0505",
           }}
         >
-          Engineering Agency
+          The 5-Day Automation Sprint
         </div>
       </div>
 
@@ -99,27 +99,28 @@ export default function Image() {
         <div
           style={{
             display: "flex",
-            fontSize: "64px",
+            fontSize: "56px",
             fontWeight: 900,
             color: "#1a0505",
-            lineHeight: 1.08,
+            lineHeight: 1.1,
             letterSpacing: "-0.04em",
-            maxWidth: "1000px",
+            maxWidth: "1050px",
           }}
         >
-          Senior Engineering for Ambitious Software Systems.
+          We automate one painful workflow in your business in 5 days.
         </div>
         <div
           style={{
             display: "flex",
-            fontSize: "26px",
-            fontWeight: 500,
+            fontSize: "24px",
+            fontWeight: 600,
             color: "#630000",
-            maxWidth: "900px",
+            maxWidth: "950px",
             lineHeight: 1.3,
           }}
         >
-          AI & Automation • Web & SaaS • Mobile Apps • Custom Infrastructure
+          Fixed price. Built in n8n and AI. If it doesn&apos;t work, you
+          don&apos;t pay.
         </div>
       </div>
 
@@ -159,7 +160,7 @@ export default function Image() {
               fontFamily: "monospace",
             }}
           >
-            Zero Junior Hand-offs • Direct Leadership Access
+            Direct Founder Access • 14 Days Post-Launch Support
           </div>
         </div>
 

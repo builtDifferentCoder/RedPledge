@@ -7,10 +7,10 @@ import { expect, test } from "@playwright/test";
 import { homeContent } from "../content/home";
 
 test.describe("Homepage End-to-End Suite", () => {
-  test("both hero CTAs navigate correctly", async ({ page }) => {
+  test("both hero CTAs navigate and anchor correctly", async ({ page }) => {
     await page.goto("/");
 
-    // Primary CTA: Start a Project -> /contact
+    // Primary CTA: Book a free 15-minute workflow review -> /book-a-call
     const primaryCta = page.locator("section").first().getByRole("link", {
       name: homeContent.hero.primaryCta.label,
       exact: true,
@@ -23,7 +23,7 @@ test.describe("Homepage End-to-End Suite", () => {
     // Back to home
     await page.goto("/");
 
-    // Secondary CTA: See Our Work -> /work
+    // Secondary CTA: See how it works -> #how-it-works
     const secondaryCta = page.locator("section").first().getByRole("link", {
       name: homeContent.hero.secondaryCta.label,
       exact: true,
@@ -33,7 +33,7 @@ test.describe("Homepage End-to-End Suite", () => {
     await expect(page).toHaveURL(
       new RegExp(homeContent.hero.secondaryCta.href)
     );
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator("#how-it-works")).toBeVisible();
   });
 
   test("FAQ accordion items expand and collapse", async ({ page }) => {
@@ -59,6 +59,12 @@ test.describe("Homepage End-to-End Suite", () => {
 
   const viewports = [
     { name: "360px (mobile)", width: 360, height: 800, file: "home-360.png" },
+    {
+      name: "375px (iPhone/standard mobile)",
+      width: 375,
+      height: 812,
+      file: "home-375.png",
+    },
     { name: "768px (tablet)", width: 768, height: 1024, file: "home-768.png" },
     {
       name: "1280px (desktop)",
