@@ -20,14 +20,14 @@ import { siteConfig } from "@/content/site";
 export const metadata: Metadata = {
   title: "About Us & Engineering Leadership",
   description:
-    "Learn about RedPledge's engineering ethos, delivery methodology, and senior squad leadership.",
+    "Learn about RedPledge's engineering ethos, our founder Hamza, and the 5-Day Automation Sprint methodology.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: `About Us & Engineering Leadership | ${siteConfig.name}`,
     description:
-      "Learn about RedPledge's engineering ethos, delivery methodology, and senior squad leadership.",
+      "Learn about RedPledge's engineering ethos, our founder Hamza, and the 5-Day Automation Sprint methodology.",
     url: "/about",
     siteName: siteConfig.name,
     locale: "en_US",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `About Us & Engineering Leadership | ${siteConfig.name}`,
     description:
-      "Learn about RedPledge's engineering ethos, delivery methodology, and senior squad leadership.",
+      "Learn about RedPledge's engineering ethos, our founder Hamza, and the 5-Day Automation Sprint methodology.",
   },
 };
 
@@ -218,7 +218,81 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      {/* 3. Delivery Process */}
+      {/* 3. Founder Leadership Block */}
+      <Section variant="white" diagonal="top" className="py-20 sm:py-28">
+        <Container size="lg">
+          <div className="mb-12 flex flex-col items-start gap-4">
+            <Badge variant="maroon">Agency Leadership</Badge>
+            <Heading level={2} className="text-4xl font-black sm:text-5xl">
+              Meet the Founder
+            </Heading>
+            <p className="font-body text-ink/80 max-w-2xl text-lg">
+              RedPledge is founder-led. You communicate directly with senior
+              engineering leadership, not account managers.
+            </p>
+          </div>
+
+          <Card
+            variant="paper"
+            className="border-ink shadow-hard-lg max-w-3xl overflow-hidden border-[2.5px] p-6 sm:p-10"
+          >
+            <div className="flex flex-col gap-8 md:flex-row md:items-center">
+              {/* Photo placeholder */}
+              <div className="flex shrink-0 flex-col items-center gap-2">
+                <div
+                  className="border-ink bg-sun shadow-hard text-ink flex h-36 w-36 items-center justify-center rounded-2xl border-[2.5px] font-mono text-xs font-bold"
+                  aria-label="Founder photo placeholder"
+                >
+                  <span className="text-maroon font-mono text-xs font-black">
+                    {"{{FOUNDER_PHOTO}}"}
+                  </span>
+                </div>
+                <span className="text-ink/80 font-mono text-[11px] font-semibold">
+                  Direct Technical Lead
+                </span>
+              </div>
+
+              {/* Founder Details */}
+              <div className="flex flex-col gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="mint" pill>
+                    {siteConfig.founder.role}
+                  </Badge>
+                  <span className="text-ink/70 font-mono text-xs font-bold">
+                    Hands-On Engineering
+                  </span>
+                </div>
+
+                <Heading level={3} className="text-2xl font-black sm:text-3xl">
+                  {siteConfig.founder.name}
+                </Heading>
+
+                <p className="font-body text-ink/85 text-base leading-relaxed">
+                  Specializing in n8n automation pipelines, AI agent
+                  architectures, and mission-critical software systems. Hamza
+                  works directly with founders and operations leaders to
+                  diagnose bottlenecks, engineer custom workflows, and deliver
+                  the 5-Day Automation Sprint.
+                </p>
+
+                <div className="pt-2">
+                  <a
+                    href={siteConfig.founder.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="border-ink text-ink hover:bg-sun shadow-hard-xs inline-flex items-center gap-2 rounded-md border-[2px] bg-white px-4 py-2 font-mono text-xs font-bold transition-all focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    <span>Connect on LinkedIn</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </Card>
+        </Container>
+      </Section>
+
+      {/* 4. Delivery Process */}
       <Section variant="sun" diagonal="top" className="py-20 sm:py-28">
         <Container size="lg">
           <div className="mb-14 flex flex-col items-start gap-4">
@@ -263,7 +337,7 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      {/* 4. Team & Squad Leadership */}
+      {/* 5. Team & Squad Leadership */}
       <Section variant="mint" diagonal="top" className="py-20 sm:py-28">
         <Container size="lg">
           <div className="mb-14 flex flex-col items-start gap-4">
@@ -273,7 +347,7 @@ export default function AboutPage() {
             </Heading>
             <p className="font-body text-ink/80 max-w-2xl text-lg">
               Dedicated specialists bringing deep subject-matter mastery across
-              our five practice areas.
+              our practice areas.
             </p>
           </div>
 
@@ -317,7 +391,7 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      {/* 5. Closing Conversion CTA (No pricing anywhere!) */}
+      {/* 6. Closing Conversion CTA with "Who you'll talk to" */}
       <Section variant="paper" className="py-20 sm:py-28">
         <Container size="lg">
           <Card
@@ -331,16 +405,32 @@ export default function AboutPage() {
                 level={2}
                 className="text-ink text-4xl leading-tight font-black sm:text-5xl"
               >
-                Let&apos;s Build Something Resilient Together
+                Let&apos;s Automate Your Business Operations
               </Heading>
 
               <p className="font-body text-ink/85 text-lg font-medium sm:text-xl">
-                Whether you need an autonomous workflow pipeline or a full-scale
-                web application, our team is ready to evaluate your
-                requirements.
+                Ready to eliminate manual triage, automate lead ingestion, or
+                build custom software? Book a direct review with our founder.
               </p>
 
-              <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+              {/* "Who you'll talk to" line */}
+              <div className="border-ink/20 text-ink rounded-md border bg-white/70 px-4 py-2 font-mono text-xs font-semibold">
+                Who you&apos;ll talk to:{" "}
+                <span className="text-maroon font-bold">
+                  {siteConfig.founder.name}
+                </span>{" "}
+                ({siteConfig.founder.role}) —{" "}
+                <a
+                  href={siteConfig.founder.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-maroon hover:text-ink underline underline-offset-2"
+                >
+                  LinkedIn Profile
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
                 <Button asChild variant="primary" size="lg">
                   <Link href={siteConfig.cta.primary.href}>
                     {siteConfig.cta.primary.label}

@@ -9,6 +9,7 @@ import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { Sticker } from "@/components/ui/Sticker";
 import type { FinalCtaSchema } from "@/content/home";
+import { siteConfig } from "@/content/site";
 
 type FinalCta = z.infer<typeof FinalCtaSchema>;
 
@@ -44,7 +45,24 @@ export function FinalCtaSection({ cta }: FinalCtaSectionProps) {
               {cta.description}
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+            {/* Who you'll talk to near the CTA */}
+            <div className="border-ink/20 text-ink rounded-md border bg-white/70 px-4 py-2 font-mono text-xs font-semibold">
+              Who you&apos;ll talk to:{" "}
+              <span className="text-maroon font-bold">
+                {siteConfig.founder.name}
+              </span>{" "}
+              ({siteConfig.founder.role}) —{" "}
+              <a
+                href={siteConfig.founder.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-maroon hover:text-ink underline underline-offset-2 focus-visible:outline-2"
+              >
+                LinkedIn Profile
+              </a>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
               <Button asChild variant="primary" size="lg">
                 <Link href={cta.primaryCta.href}>{cta.primaryCta.label}</Link>
               </Button>
