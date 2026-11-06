@@ -10,7 +10,7 @@ export function LeadResponseDemo() {
     <Card
       variant="paper"
       className="border-ink shadow-hard w-full max-w-lg overflow-hidden border-[2.5px] p-0"
-      aria-label="Interactive lead response automation demo"
+      aria-label="Interactive lead intake to CRM to Slack automation workflow illustration"
     >
       {/* Window Header */}
       <div className="border-ink bg-blush flex items-center justify-between border-b-[2.5px] px-4 py-2.5">
@@ -28,34 +28,34 @@ export function LeadResponseDemo() {
             aria-hidden="true"
           />
           <span className="text-ink ml-2 font-mono text-xs font-bold">
-            live-lead-automation.pipeline
+            lead-intake-to-crm-to-slack.pipeline
           </span>
         </div>
         <Badge variant="mint" pill>
           <span className="bg-ink inline-block h-1.5 w-1.5 animate-pulse rounded-full" />
-          Active Engine
+          Active n8n Pipeline
         </Badge>
       </div>
 
       <div className="flex flex-col gap-4 p-5">
-        {/* Step 1: User Request */}
+        {/* Step 1: Inbound Lead Intake */}
         <div className="flex gap-3">
           <div className="border-ink bg-sun text-ink shadow-hard-xs flex h-8 w-8 shrink-0 items-center justify-center rounded-md border-[2px]">
             <MessageSquare className="h-4 w-4" aria-hidden="true" />
           </div>
           <div className="border-ink shadow-hard-xs rounded-lg border-[2px] bg-white p-3">
             <div className="text-ink/85 flex items-center justify-between gap-4 font-mono text-xs">
-              <span className="text-ink font-bold">Founder (NYC)</span>
+              <span className="text-ink font-bold">Inbound Web Lead</span>
               <span>10:42:01 AM</span>
             </div>
             <p className="font-body text-ink mt-1 text-xs font-medium">
-              &quot;Need a React SaaS dashboard + Stripe webhook listener + n8n
-              onboarding.&quot;
+              &quot;Inquiry from Series A SaaS team looking to automate manual
+              customer onboarding &amp; CRM data routing.&quot;
             </p>
           </div>
         </div>
 
-        {/* Step 2: AI Workflow Qualification */}
+        {/* Step 2: AI Qualification & Enrichment */}
         <div className="flex gap-3">
           <div className="border-ink bg-mint text-ink shadow-hard-xs flex h-8 w-8 shrink-0 items-center justify-center rounded-md border-[2px]">
             <Cpu className="h-4 w-4" aria-hidden="true" />
@@ -66,8 +66,8 @@ export function LeadResponseDemo() {
               <span>10:42:02 AM</span>
             </div>
             <p className="font-body text-ink mt-1 text-xs font-medium">
-              Requirement analyzed: Scope tagged as [Full-Stack React + Payments
-              + n8n].
+              Lead verified: Enriched firmographics, categorized as High-Intent,
+              routed to Enterprise pipeline.
             </p>
           </div>
         </div>
@@ -80,7 +80,7 @@ export function LeadResponseDemo() {
               Automated Dispatches
             </span>
             <span className="text-maroon font-mono text-xs font-bold">
-              Runtime: 1.8s
+              Runtime: 1.2s
             </span>
           </div>
 
