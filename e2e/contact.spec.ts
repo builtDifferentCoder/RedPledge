@@ -174,11 +174,12 @@ test.describe("Phase 8 Leads & Contact Flow End-to-End Suite", () => {
       .analyze();
     expect(contactAudit.violations).toEqual([]);
 
-    // Audit /book-a-call
+    // Audit /book-a-call (excluding third-party Cal.com embedded iframe)
     await page.goto("/book-a-call");
     await page.waitForLoadState("networkidle");
 
     const bookAudit = await new AxeBuilder({ page })
+      .exclude("iframe")
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
     expect(bookAudit.violations).toEqual([]);

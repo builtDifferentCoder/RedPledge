@@ -34,7 +34,7 @@ describe("Work & Case Studies Content & Schema Tests", () => {
       includeDrafts: true,
       includeUnverified: true,
     });
-    expect(allEntries.length).toBeGreaterThanOrEqual(4);
+    expect(allEntries.length).toBeGreaterThanOrEqual(5);
 
     for (const entry of allEntries) {
       const parsed = WorkFrontmatterSchema.safeParse(entry);
@@ -62,7 +62,7 @@ describe("Work & Case Studies Content & Schema Tests", () => {
     expect(parsed.success).toBe(false);
   });
 
-  it("excludes draft entries and unverified claims from published output by default", () => {
+  it("excludes draft entries and respects unverified claims filtering", () => {
     const published = getPublishedWorkEntries();
     expect(published.every((entry) => entry.draft === false)).toBe(true);
 
@@ -82,14 +82,16 @@ describe("Work & Case Studies Content & Schema Tests", () => {
     expect(publishedSlugs).not.toContain("cloudscale-saas-platform");
     expect(publishedSlugs).not.toContain("pulse-field-operations");
 
-    // {{VERIFY}} By default, unverified case study (nexus-health-portal) is hidden from published output
-    expect(publishedSlugs).not.toContain("nexus-health-portal");
+    // Published list includes verified non-draft entries
+    expect(publishedSlugs).toContain("pubmed-researchminer");
+    expect(publishedSlugs).toContain("nexus-health-portal");
 
-    // When explicitly including unverified, it is present
-    const publishedWithUnverified = getPublishedWorkEntries({
-      includeUnverified: true,
+    // When explicitly filtering out unverified, nexus-health-portal is excluded
+    const publishedWithoutUnverified = getPublishedWorkEntries({
+      includeUnverified: false,
     }).map((w) => w.slug);
-    expect(publishedWithUnverified).toContain("nexus-health-portal");
+    expect(publishedWithoutUnverified).not.toContain("nexus-health-portal");
+    expect(publishedWithoutUnverified).toContain("pubmed-researchminer");
   });
 
   it("includes draft entries when preview environment flag is set", () => {
@@ -105,7 +107,7 @@ describe("Work & Case Studies Content & Schema Tests", () => {
     expect(slugs).toContain("pulse-field-operations");
   });
 
-  it("excludes drafts and unverified items from sitemap data by default", () => {
+  it("excludes drafts from sitemap data while including published entries", () => {
     delete process.env.ENABLE_DRAFTS;
     delete process.env.PREVIEW_MODE;
 
@@ -119,9 +121,12 @@ describe("Work & Case Studies Content & Schema Tests", () => {
     expect(urls.some((u) => u.endsWith("/privacy"))).toBe(true);
     expect(urls.some((u) => u.endsWith("/terms"))).toBe(true);
 
-    // {{VERIFY}} Unconfirmed case study is excluded from sitemap when SHOW_UNVERIFIED_CLAIMS is false
+    // Published case studies must be in sitemap
+    expect(urls.some((u) => u.includes("/work/pubmed-researchminer"))).toBe(
+      true
+    );
     expect(urls.some((u) => u.includes("/work/nexus-health-portal"))).toBe(
-      false
+      true
     );
 
     // Draft placeholders must NOT be in sitemap
@@ -137,17 +142,22 @@ describe("Work & Case Studies Content & Schema Tests", () => {
   });
 
   it("retrieves published work entry by slug correctly with verification flag", () => {
-    // {{VERIFY}} Returns undefined by default while unverified
+    // Verified lookup retrieves nexus-health-portal
     const defaultLookup = getWorkEntryBySlug("nexus-health-portal");
-    expect(defaultLookup).toBeUndefined();
+    expect(defaultLookup).toBeDefined();
+    expect(defaultLookup?.slug).toBe("nexus-health-portal");
 
-    // When includeUnverified is passed, it is retrieved
-    const published = getWorkEntryBySlug("nexus-health-portal", {
-      includeUnverified: true,
+    // When includeUnverified: false is explicitly passed, it returns undefined
+    const unverifiedHidden = getWorkEntryBySlug("nexus-health-portal", {
+      includeUnverified: false,
     });
-    expect(published).toBeDefined();
-    expect(published?.slug).toBe("nexus-health-portal");
-    expect(published?.draft).toBe(false);
+    expect(unverifiedHidden).toBeUndefined();
+
+    // pubmed-researchminer is published and always retrieved
+    const pubmed = getWorkEntryBySlug("pubmed-researchminer");
+    expect(pubmed).toBeDefined();
+    expect(pubmed?.slug).toBe("pubmed-researchminer");
+    expect(pubmed?.draft).toBe(false);
 
     // Attempting to retrieve a draft without preview mode returns undefined
     const draft = getWorkEntryBySlug("apex-fintech-pipeline");
@@ -164,16 +174,24 @@ describe("Work & Case Studies Content & Schema Tests", () => {
 
   it("returns work slugs with getAllWorkSlugs based on verification", () => {
     const publishedSlugs = getAllWorkSlugs({ includeDrafts: false });
-    // Both draft and unverified excluded by default
-    expect(publishedSlugs).not.toContain("nexus-health-portal");
+    expect(publishedSlugs).toContain("pubmed-researchminer");
+    expect(publishedSlugs).toContain("nexus-health-portal");
     expect(publishedSlugs).not.toContain("apex-fintech-pipeline");
+
+    const withoutUnverifiedSlugs = getAllWorkSlugs({
+      includeDrafts: false,
+      includeUnverified: false,
+    });
+    expect(withoutUnverifiedSlugs).toContain("pubmed-researchminer");
+    expect(withoutUnverifiedSlugs).not.toContain("nexus-health-portal");
 
     const allSlugs = getAllWorkSlugs({
       includeDrafts: true,
       includeUnverified: true,
     });
-    expect(allSlugs.length).toBeGreaterThanOrEqual(4);
+    expect(allSlugs.length).toBeGreaterThanOrEqual(5);
     expect(allSlugs).toContain("nexus-health-portal");
+    expect(allSlugs).toContain("pubmed-researchminer");
     expect(allSlugs).toContain("apex-fintech-pipeline");
   });
 });

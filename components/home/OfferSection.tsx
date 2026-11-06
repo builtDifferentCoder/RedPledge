@@ -1,4 +1,4 @@
-import { CheckCircle2, ShieldCheck } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/Badge";
@@ -38,45 +38,6 @@ export function OfferSection({ offer }: OfferSectionProps) {
             <p className="font-body text-ink/80 max-w-2xl text-lg">
               {offer.description}
             </p>
-          </div>
-        </div>
-
-        {/* Pricing & Guarantee Banner */}
-        <div className="border-ink bg-sun shadow-hard mb-12 rounded-lg border-[2.5px] p-6 sm:p-8">
-          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2">
-                <Badge variant="ink" pill>
-                  Fixed Sprint Pricing
-                </Badge>
-                <span className="text-ink/80 font-mono text-xs font-bold">
-                  Zero Hourly Billing
-                </span>
-              </div>
-              <div className="flex items-baseline gap-3">
-                <span className="font-display text-maroon font-mono text-4xl font-black sm:text-5xl">
-                  {offer.price}
-                </span>
-                <span className="font-body text-ink/80 text-sm font-semibold">
-                  all-inclusive single sprint fee
-                </span>
-              </div>
-              <div className="text-ink flex items-center gap-2 text-xs font-bold">
-                <ShieldCheck
-                  className="text-maroon h-4 w-4 shrink-0"
-                  aria-hidden="true"
-                />
-                <span>{offer.priceSubtext}</span>
-              </div>
-            </div>
-
-            <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-              <Button asChild variant="primary" size="lg">
-                <Link href="/book-a-call">
-                  Book a free 15-minute workflow review
-                </Link>
-              </Button>
-            </div>
           </div>
         </div>
 

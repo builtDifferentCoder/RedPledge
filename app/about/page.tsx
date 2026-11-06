@@ -236,22 +236,7 @@ export default function AboutPage() {
             variant="paper"
             className="border-ink shadow-hard-lg max-w-3xl overflow-hidden border-[2.5px] p-6 sm:p-10"
           >
-            <div className="flex flex-col gap-8 md:flex-row md:items-center">
-              {/* Photo placeholder */}
-              <div className="flex shrink-0 flex-col items-center gap-2">
-                <div
-                  className="border-ink bg-sun shadow-hard text-ink flex h-36 w-36 items-center justify-center rounded-2xl border-[2.5px] font-mono text-xs font-bold"
-                  aria-label="Founder photo placeholder"
-                >
-                  <span className="text-maroon font-mono text-xs font-black">
-                    {"{{FOUNDER_PHOTO}}"}
-                  </span>
-                </div>
-                <span className="text-ink/80 font-mono text-[11px] font-semibold">
-                  Direct Technical Lead
-                </span>
-              </div>
-
+            <div className="flex flex-col gap-4">
               {/* Founder Details */}
               <div className="flex flex-col gap-3">
                 <div className="flex flex-wrap items-center gap-2">
