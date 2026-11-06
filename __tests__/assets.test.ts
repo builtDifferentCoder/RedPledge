@@ -15,8 +15,9 @@ describe("Brand Assets Audit", () => {
 
     const requiredFiles = [
       "redledge-logo-full.svg",
-      "redledge-mark.svg",
-      "redledge-mark-mono.svg",
+      "redPledge-logo-full.svg",
+      "redPledge-mark-mono.svg",
+      "redPledge-mark.png",
     ];
 
     for (const req of requiredFiles) {
