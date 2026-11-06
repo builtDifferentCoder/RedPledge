@@ -77,7 +77,7 @@ export default function IndustriesPage() {
                 Domain Expertise
               </Badge>
               <Sticker variant="sun" tilt="slight-left">
-                Production Verified
+                Production Deployed
               </Sticker>
             </div>
 
@@ -111,7 +111,7 @@ export default function IndustriesPage() {
       <Section variant="blush" diagonal="top" className="py-20 sm:py-28">
         <Container size="lg">
           <div className="mb-14 flex flex-col items-start gap-4">
-            <Badge variant="maroon">Verified Sectors</Badge>
+            <Badge variant="maroon">Active Sectors</Badge>
             <Heading level={2} className="text-3xl font-black sm:text-4xl">
               Active Industry Specializations
             </Heading>
@@ -124,7 +124,7 @@ export default function IndustriesPage() {
           {activeIndustries.length === 0 ? (
             <Card variant="paper" className="p-8 text-center sm:p-12">
               <Heading level={3} className="mb-3 text-2xl font-bold">
-                Industry Portfolios Under Verification
+                Industry Case Studies in Preparation
               </Heading>
               <p className="font-body text-ink/80 mx-auto mb-6 max-w-xl">
                 Our cross-industry case studies are currently being prepared for

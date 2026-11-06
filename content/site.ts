@@ -17,6 +17,12 @@ export const FooterGroupSchema = z.object({
   links: z.array(NavLinkSchema),
 });
 
+export const FounderSchema = z.object({
+  name: z.string().min(1),
+  role: z.string().min(1),
+  linkedin: z.string().url(),
+});
+
 export const SiteConfigSchema = z.object({
   name: z.string().min(1),
   legalName: z.string().min(1),
@@ -25,6 +31,7 @@ export const SiteConfigSchema = z.object({
   copyrightYear: z.number().default(2026),
   url: z.string().url(),
   contactEmail: z.string().email(),
+  founder: FounderSchema,
   nav: z.array(NavLinkSchema),
   cta: z.object({
     primary: NavLinkSchema,
@@ -41,21 +48,27 @@ export const SiteConfigSchema = z.object({
 export type NavLink = z.infer<typeof NavLinkSchema>;
 export type SocialLink = z.infer<typeof SocialLinkSchema>;
 export type FooterGroup = z.infer<typeof FooterGroupSchema>;
+export type Founder = z.infer<typeof FounderSchema>;
 export type SiteConfig = z.infer<typeof SiteConfigSchema>;
 
 export const siteConfig: SiteConfig = SiteConfigSchema.parse({
   name: "RedPledge",
   legalName: "RedPledge Agency Ltd",
-  tagline: "Full-Service Tech Agency",
+  tagline: "AI & Workflow Automation Agency",
   description:
-    "Engineering robust AI automation, high-performance web applications, mobile platforms, and enterprise software systems.",
+    "We automate one painful workflow in your business in 5 days. Fixed price. Built in n8n and AI. If it doesn't work, you don't pay.",
   url: "https://redpledge.tech",
   contactEmail: "awais@support.redpledge.tech",
+  founder: {
+    name: "Hamza",
+    role: "Founder & Technical Lead",
+    linkedin: "https://www.linkedin.com/in/hamza-javed-2b83bb411",
+  },
   nav: [
     {
       label: "Services",
       href: "/services",
-      description: "Our 5 core tech divisions",
+      description: "Our core tech divisions",
     },
     {
       label: "Work",
@@ -65,7 +78,7 @@ export const siteConfig: SiteConfig = SiteConfigSchema.parse({
     {
       label: "About",
       href: "/about",
-      description: "Team, philosophy, and standards",
+      description: "Founder, philosophy, and standards",
     },
     {
       label: "Contact",
@@ -75,12 +88,12 @@ export const siteConfig: SiteConfig = SiteConfigSchema.parse({
   ],
   cta: {
     primary: {
-      label: "Start a project",
-      href: "/contact",
-    },
-    secondary: {
       label: "Book a call",
       href: "/book-a-call",
+    },
+    secondary: {
+      label: "Start a project",
+      href: "/contact",
     },
   },
   footer: {
@@ -115,19 +128,9 @@ export const siteConfig: SiteConfig = SiteConfigSchema.parse({
   },
   socials: [
     {
-      platform: "GitHub",
-      href: "https://github.com/redpledge",
-      label: "RedPledge GitHub",
-    },
-    {
       platform: "LinkedIn",
-      href: "https://linkedin.com/company/redpledge",
+      href: "https://www.linkedin.com/company/redpledgeai",
       label: "RedPledge LinkedIn",
-    },
-    {
-      platform: "X",
-      href: "https://x.com/redpledge",
-      label: "RedPledge on X (Twitter)",
     },
   ],
 });

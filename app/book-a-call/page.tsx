@@ -10,16 +10,16 @@ import { Sticker } from "@/components/ui/Sticker";
 import { siteConfig } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Book a Discovery Call",
+  title: "Book a Free 15-Minute Workflow Review",
   description:
-    "Schedule a 30-minute direct consultation with RedPledge technical leadership to scope your project.",
+    "Schedule a free 15-minute workflow review directly with Hamza (Founder & Technical Lead) to scope your 5-Day Automation Sprint.",
   alternates: {
     canonical: "/book-a-call",
   },
   openGraph: {
-    title: `Book a Discovery Call | ${siteConfig.name}`,
+    title: `Book a Free 15-Minute Workflow Review | ${siteConfig.name}`,
     description:
-      "Schedule a 30-minute direct consultation with RedPledge technical leadership to scope your project.",
+      "Schedule a free 15-minute workflow review directly with Hamza (Founder & Technical Lead) to scope your 5-Day Automation Sprint.",
     url: "/book-a-call",
     siteName: siteConfig.name,
     locale: "en_US",
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Book a Discovery Call | ${siteConfig.name}`,
+    title: `Book a Free 15-Minute Workflow Review | ${siteConfig.name}`,
     description:
-      "Schedule a 30-minute direct consultation with RedPledge technical leadership to scope your project.",
+      "Schedule a free 15-minute workflow review directly with Hamza (Founder & Technical Lead) to scope your 5-Day Automation Sprint.",
   },
 };
 
@@ -46,9 +46,9 @@ export default function BookCallPage() {
         <Container size="lg">
           <div className="mx-auto mb-12 flex max-w-3xl flex-col items-center text-center">
             <div className="mb-4 flex items-center gap-3">
-              <Badge variant="mint">30-Min Strategy Call</Badge>
+              <Badge variant="mint">15-Minute Review</Badge>
               <Sticker tilt="slight-right" variant="sun" className="text-xs">
-                No Pushy Sales
+                Zero Pushy Sales
               </Sticker>
             </div>
 
@@ -56,14 +56,31 @@ export default function BookCallPage() {
               level={1}
               className="text-4xl font-black sm:text-5xl lg:text-6xl"
             >
-              Book a Technical Consultation
+              Book a Free 15-Minute Workflow Review
             </Heading>
 
             <p className="font-body text-ink/80 mt-4 max-w-xl text-lg leading-relaxed sm:text-xl">
-              Pick a time that works for your team. We will review your
-              architecture, assess feasibility, and outline immediate action
-              items.
+              Pick a time on the calendar below. We will dissect your manual
+              bottleneck, evaluate API feasibility, and tell you if we can
+              automate it in 5 days under our performance guarantee.
             </p>
+
+            {/* Who you'll talk to banner */}
+            <div className="border-ink/20 shadow-hard-xs text-ink mt-6 inline-flex items-center gap-2 rounded-md border bg-white/80 px-4 py-2 font-mono text-xs font-semibold">
+              Who you&apos;ll talk to:{" "}
+              <span className="text-maroon font-bold">
+                {siteConfig.founder.name}
+              </span>{" "}
+              ({siteConfig.founder.role}) —{" "}
+              <a
+                href={siteConfig.founder.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-maroon hover:text-ink underline underline-offset-2 focus-visible:outline-2"
+              >
+                LinkedIn Profile
+              </a>
+            </div>
           </div>
 
           <div className="mx-auto max-w-3xl">

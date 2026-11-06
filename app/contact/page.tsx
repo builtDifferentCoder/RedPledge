@@ -14,14 +14,14 @@ import { siteConfig } from "@/content/site";
 export const metadata: Metadata = {
   title: "Contact & Start a Project",
   description:
-    "Partner with senior technical leaders for workflow automation, full-stack web and mobile apps, and custom software engineering.",
+    "Connect directly with Hamza (Founder & Technical Lead) for workflow automation, full-stack web and mobile apps, and custom software.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
     title: `Contact & Start a Project | ${siteConfig.name}`,
     description:
-      "Partner with senior technical leaders for workflow automation, full-stack web and mobile apps, and custom software engineering.",
+      "Connect directly with Hamza (Founder & Technical Lead) for workflow automation, full-stack web and mobile apps, and custom software.",
     url: "/contact",
     siteName: siteConfig.name,
     locale: "en_US",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Contact & Start a Project | ${siteConfig.name}`,
     description:
-      "Partner with senior technical leaders for workflow automation, full-stack web and mobile apps, and custom software engineering.",
+      "Connect directly with Hamza (Founder & Technical Lead) for workflow automation, full-stack web and mobile apps, and custom software.",
   },
 };
 
@@ -86,6 +86,23 @@ export default function ContactPage() {
               Tell us about your automation, web, mobile, or enterprise software
               challenges. We do not do junior hand-offs or vanity proposals.
             </p>
+
+            {/* Who you'll talk to pill */}
+            <div className="border-ink/20 shadow-hard-xs text-ink mt-2 inline-flex items-center gap-2 rounded-md border bg-white px-4 py-2 font-mono text-xs font-semibold">
+              Who you&apos;ll talk to:{" "}
+              <span className="text-maroon font-bold">
+                {siteConfig.founder.name}
+              </span>{" "}
+              ({siteConfig.founder.role}) —{" "}
+              <a
+                href={siteConfig.founder.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-maroon hover:text-ink underline underline-offset-2 focus-visible:outline-2"
+              >
+                LinkedIn Profile
+              </a>
+            </div>
           </div>
 
           {/* Quick value trust badges */}

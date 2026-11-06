@@ -1,10 +1,20 @@
 import { z } from "zod";
 
+import { SHOW_UNVERIFIED_CLAIMS } from "@/lib/claims-config";
+
+export const ExampleWorkflowSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  badge: z.string(),
+});
+
 export const HeroContentSchema = z.object({
   eyebrow: z.string(),
+  h1: z.string(),
   headlinePrefix: z.string(),
-  rotatingWords: z.array(z.string().min(1)).min(2),
-  headlineSuffix: z.string(),
+  rotatingWords: z.array(z.string().min(1)).optional(),
+  headlineSuffix: z.string().optional(),
+  subhead: z.string(),
   description: z.string(),
   primaryCta: z.object({
     label: z.string(),
@@ -21,6 +31,7 @@ export const HeroContentSchema = z.object({
       tilt: z.enum(["left", "right", "slight-left", "slight-right", "none"]),
     })
   ),
+  exampleWorkflows: z.array(ExampleWorkflowSchema),
 });
 
 export const TechMarqueeItemSchema = z.object({
@@ -57,6 +68,29 @@ export const HowWeWorkStepSchema = z.object({
   deliverables: z.array(z.string()),
 });
 
+export const SprintDeliverableSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  badge: z.string(),
+});
+
+export const SprintStepSchema = z.object({
+  stepNumber: z.number(),
+  dayLabel: z.string(),
+  title: z.string(),
+  description: z.string(),
+});
+
+export const SprintOfferSchema = z.object({
+  eyebrow: z.string(),
+  title: z.string(),
+  description: z.string(),
+  price: z.string(),
+  priceSubtext: z.string(),
+  deliverables: z.array(SprintDeliverableSchema),
+  howItWorks: z.array(SprintStepSchema),
+});
+
 export const IndustryChipSchema = z.object({
   label: z.string(),
   badgeVariant: z.enum([
@@ -84,12 +118,20 @@ export const MetricSchema = z.object({
   sublabel: z.string().optional(),
 });
 
+export const TrustSignalSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  badge: z.string(),
+  accentVariant: z.enum(["paper", "white", "blush", "sun", "mint", "maroon"]),
+});
+
 export const ProofContentSchema = z.object({
   eyebrow: z.string(),
   title: z.string(),
   description: z.string(),
   testimonials: z.array(TestimonialSchema),
   metrics: z.array(MetricSchema),
+  trustSignals: z.array(TrustSignalSchema).optional(),
 });
 
 export const FaqItemSchema = z.object({
@@ -114,6 +156,7 @@ export const FinalCtaSchema = z.object({
 
 export const HomeContentSchema = z.object({
   hero: HeroContentSchema,
+  sprintOffer: SprintOfferSchema,
   marquee: z.array(TechMarqueeItemSchema),
   services: z.array(ServiceDivisionSchema),
   selectedWork: z.array(WorkItemSchema),
@@ -126,6 +169,7 @@ export const HomeContentSchema = z.object({
 
 export type HomeContent = z.infer<typeof HomeContentSchema>;
 export type HeroContent = z.infer<typeof HeroContentSchema>;
+export type SprintOffer = z.infer<typeof SprintOfferSchema>;
 export type TechMarqueeItem = z.infer<typeof TechMarqueeItemSchema>;
 export type ServiceDivision = z.infer<typeof ServiceDivisionSchema>;
 export type WorkItem = z.infer<typeof WorkItemSchema>;
@@ -135,26 +179,174 @@ export type ProofContent = z.infer<typeof ProofContentSchema>;
 export type FaqItem = z.infer<typeof FaqItemSchema>;
 export type FinalCta = z.infer<typeof FinalCtaSchema>;
 
+/* {{VERIFY}} Unconfirmed client testimonials - preserved in code, conditionally hidden by SHOW_UNVERIFIED_CLAIMS */
+const unverifiedTestimonials = [
+  {
+    quote:
+      "RedPledge completely transformed our client onboarding. Their automated workflow eliminated 15 hours of manual triage every single week.",
+    author: "Marcus Vance",
+    role: "Head of Operations",
+    company: "Vance Logistics UK",
+  },
+  {
+    quote:
+      "Finding an engineering agency that respects accessibility, strict typing, and delivered ahead of our launch deadline was unprecedented.",
+    author: "Elena Rostova",
+    role: "CTO",
+    company: "Kite Metrics US",
+  },
+];
+
+/* {{VERIFY}} Unconfirmed numeric metrics - preserved in code, conditionally hidden by SHOW_UNVERIFIED_CLAIMS */
+const unverifiedMetrics = [
+  {
+    value: "100%",
+    label: "Strict TypeScript & Tested",
+    sublabel: "Zero production 'any'",
+  },
+  {
+    value: "< 24h",
+    label: "Discovery Response Time",
+    sublabel: "Direct founder & tech lead comms",
+  },
+  {
+    value: "40k+",
+    label: "Daily Active Workflows",
+    sublabel: "Zero human intervention required",
+  },
+];
+
+const factualTrustSignals = [
+  {
+    title: "Production Tech Stack",
+    badge: "Open Standards",
+    description:
+      "Built on battle-tested foundations: n8n workflow engine, Next.js, strict TypeScript, Python, and Docker. Zero proprietary lock-in.",
+    accentVariant: "sun" as const,
+  },
+  {
+    title: "5-Day Delivery Process",
+    badge: "Fixed Milestones",
+    description:
+      "Day 0 diagnostic review, Days 1–5 focused engineering and testing, ending with complete documentation and 14 days of post-launch support.",
+    accentVariant: "mint" as const,
+  },
+  {
+    title: "100% IP & Code Ownership",
+    badge: "Fully Sovereign",
+    description:
+      "You retain complete ownership of all automation workflows, source code, credentials, and deployment scripts from day one.",
+    accentVariant: "blush" as const,
+  },
+  {
+    title: "<24h Direct Communication",
+    badge: "Leadership Comms",
+    description:
+      "Direct communication with senior engineering leadership. We commit to responding to all technical questions and inquiries within 24 hours.",
+    accentVariant: "paper" as const,
+  },
+];
+
 export const homeContent: HomeContent = HomeContentSchema.parse({
   hero: {
-    eyebrow: "Full-Service Engineering & Automation Agency",
-    headlinePrefix: "We engineer resilient",
-    rotatingWords: ["automation", "websites", "apps", "software"],
-    headlineSuffix: "for global teams.",
+    eyebrow: "The 5-Day Automation Sprint",
+    h1: "We automate one painful workflow in your business in 5 days.",
+    headlinePrefix:
+      "We automate one painful workflow in your business in 5 days.",
+    subhead:
+      "Fixed price. Built in n8n and AI. If it doesn't work, you don't pay.",
     description:
-      "RedPledge partners with ambitious founders and enterprise engineering teams across the US and UK to design, automate, and scale critical software products.",
+      "Fixed price. Built in n8n and AI. If it doesn't work, you don't pay.",
     primaryCta: {
-      label: "Start a Project",
-      href: "/contact",
+      label: "Book a free 15-minute workflow review",
+      href: "/book-a-call",
     },
     secondaryCta: {
-      label: "See Our Work",
-      href: "/work",
+      label: "See how it works",
+      href: "#how-it-works",
     },
     stickers: [
-      { text: "US & UK Delivery", variant: "mint", tilt: "left" },
-      { text: "Zero Bureaucracy", variant: "sun", tilt: "right" },
-      { text: "Fast Lead Times", variant: "blush", tilt: "slight-left" },
+      { text: "5-Day Sprint", variant: "mint", tilt: "left" },
+      { text: "Fixed Price", variant: "sun", tilt: "right" },
+      { text: "Zero Risk Guarantee", variant: "blush", tilt: "slight-left" },
+    ],
+    exampleWorkflows: [
+      {
+        title: "Lead intake to CRM to Slack",
+        description:
+          "Capture form submissions, validate & enrich company data, create CRM records, and alert the sales squad in real time.",
+        badge: "Inbound Pipeline",
+      },
+      {
+        title: "Client onboarding",
+        description:
+          "Collect intake documentation, generate workspace credentials, send kickoff invites, and trigger setup checklists automatically.",
+        badge: "Client Operations",
+      },
+      {
+        title: "Support triage",
+        description:
+          "AI-classify incoming support tickets by urgency and category, route to the right engineer, and draft initial triage responses.",
+        badge: "Support Ops",
+      },
+    ],
+  },
+  sprintOffer: {
+    eyebrow: "The 5-Day Automation Sprint",
+    title: "What You Get",
+    description:
+      "A complete, production-grade automated workflow delivered in five days with zero ongoing maintenance headaches.",
+    price: "{{PRICE}}",
+    priceSubtext:
+      "Fixed price. If the workflow doesn't perform to agreed specification, you don't pay.",
+    deliverables: [
+      {
+        title: "Scoped Workflow",
+        description:
+          "One painful bottleneck in your business pinpointed, mapped end-to-end, and bounded by unambiguous success criteria.",
+        badge: "Scoped",
+      },
+      {
+        title: "Built and Tested",
+        description:
+          "Engineered in n8n and modern AI, connected to your tools, with error handling, retry queues, and automated alerting.",
+        badge: "Engineered",
+      },
+      {
+        title: "Documentation and Handover",
+        description:
+          "Architecture blueprint, credentials transfer, configuration runbooks, and a recorded video walkthrough for your team.",
+        badge: "Handover",
+      },
+      {
+        title: "14 Days of Post-Launch Support",
+        description:
+          "Two full weeks of monitoring, parameter tuning, and proactive debugging after go-live to guarantee seamless execution.",
+        badge: "14-Day SLA",
+      },
+    ],
+    howItWorks: [
+      {
+        stepNumber: 0,
+        dayLabel: "Day 0",
+        title: "Free Workflow Review",
+        description:
+          "A 15-minute diagnostic consultation where we examine your manual bottleneck, confirm API feasibility, and establish scope.",
+      },
+      {
+        stepNumber: 1,
+        dayLabel: "Days 1–5",
+        title: "Build, Integrate & Test",
+        description:
+          "We construct the automation in n8n and AI, connect your services (CRM, Slack, email, DB), and stress-test failure conditions.",
+      },
+      {
+        stepNumber: 2,
+        dayLabel: "Handover",
+        title: "Handover & 14-Day Support",
+        description:
+          "Live production launch, credentials and repository handover, recorded team walkthrough, and 14 days of dedicated post-launch support.",
+      },
     ],
   },
   marquee: [
@@ -177,7 +369,7 @@ export const homeContent: HomeContent = HomeContentSchema.parse({
       title: "AI & Workflow Automation",
       shortDescription:
         "Custom n8n workflows, CRM automation pipelines, intelligent support agents, and webhook synchronization.",
-      badge: "Autonomous Ops",
+      badge: "Featured Specialty",
       cardVariant: "sun",
       accentColor: "#ffd84d",
       capabilities: [
@@ -342,43 +534,18 @@ export const homeContent: HomeContent = HomeContentSchema.parse({
     { label: "Developer Infrastructure", badgeVariant: "ink" },
   ],
   proof: {
-    eyebrow: "Verified Impact",
-    title: "Battle-Tested Production Outcomes",
-    description:
-      "Real metrics delivered for our international client partners.",
-    testimonials: [
-      {
-        quote:
-          "RedPledge completely transformed our client onboarding. Their automated workflow eliminated 15 hours of manual triage every single week.",
-        author: "Marcus Vance",
-        role: "Head of Operations",
-        company: "Vance Logistics UK",
-      },
-      {
-        quote:
-          "Finding an engineering agency that respects accessibility, strict typing, and delivered ahead of our launch deadline was unprecedented.",
-        author: "Elena Rostova",
-        role: "CTO",
-        company: "Kite Metrics US",
-      },
-    ],
-    metrics: [
-      {
-        value: "100%",
-        label: "Strict TypeScript & Tested",
-        sublabel: "Zero production 'any'",
-      },
-      {
-        value: "< 24h",
-        label: "Discovery Response Time",
-        sublabel: "Direct founder & tech lead comms",
-      },
-      {
-        value: "40k+",
-        label: "Daily Active Workflows",
-        sublabel: "Zero human intervention required",
-      },
-    ],
+    eyebrow: SHOW_UNVERIFIED_CLAIMS
+      ? "Verified Impact"
+      : "Production Standards",
+    title: SHOW_UNVERIFIED_CLAIMS
+      ? "Battle-Tested Production Outcomes"
+      : "Engineered for Reliability & Complete Ownership",
+    description: SHOW_UNVERIFIED_CLAIMS
+      ? "Real metrics delivered for our international client partners."
+      : "Factual delivery standards, open-source architectures, and guaranteed IP ownership for your business.",
+    testimonials: SHOW_UNVERIFIED_CLAIMS ? unverifiedTestimonials : [],
+    metrics: SHOW_UNVERIFIED_CLAIMS ? unverifiedMetrics : [],
+    trustSignals: SHOW_UNVERIFIED_CLAIMS ? undefined : factualTrustSignals,
   },
   faqs: [
     {
@@ -410,17 +577,17 @@ export const homeContent: HomeContent = HomeContentSchema.parse({
     },
   ],
   finalCta: {
-    eyebrow: "Initiate Collaboration",
-    title: "Ready to Build Something Remarkable?",
+    eyebrow: "The 5-Day Automation Sprint",
+    title: "Ready to Automate Your Most Painful Workflow?",
     description:
-      "Book a 30-minute discovery consultation or submit your project specifications to receive a technical scoping breakdown within 24 hours.",
+      "Book a free 15-minute workflow review with Hamza. If we cannot automate your workflow within 5 days to agreed spec, you don't pay.",
     primaryCta: {
-      label: "Start a Project",
-      href: "/contact",
+      label: "Book a Free 15-Minute Workflow Review",
+      href: "/book-a-call",
     },
     secondaryCta: {
-      label: "Book a Discovery Call",
-      href: "/book-a-call",
+      label: "Start a Project via Form",
+      href: "/contact",
     },
   },
 });
