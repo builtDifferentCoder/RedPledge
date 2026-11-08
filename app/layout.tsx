@@ -6,6 +6,7 @@ import {
   Instrument_Sans,
   JetBrains_Mono,
 } from "next/font/google";
+import Script from "next/script";
 import type { ReactNode } from "react";
 
 import { Footer } from "@/components/Footer";
@@ -67,6 +68,19 @@ export default function RootLayout({
       lang="en"
       className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} h-full antialiased`}
     >
+      <head>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-PC3WGDJC"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
+      </head>
       <body className="bg-paper font-body text-ink flex min-h-full flex-col">
         <SkipLink />
         <Navbar />

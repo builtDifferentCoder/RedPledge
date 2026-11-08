@@ -2,12 +2,12 @@ import type { NextConfig } from "next";
 
 const cspHeader = `
   default-src 'self';
-  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://*.cal.com https://cal.com https://app.cal.com;
+  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://*.cal.com https://cal.com https://app.cal.com https://www.googletagmanager.com;
   style-src 'self' 'unsafe-inline' https://*.cal.com https://app.cal.com;
   img-src 'self' data: blob: https: https://*.cal.com https://cal.com;
   font-src 'self' data:;
-  connect-src 'self' https://challenges.cloudflare.com https://*.cal.com https://cal.com https://app.cal.com https://api.cal.com;
-  frame-src 'self' https://challenges.cloudflare.com https://*.cal.com https://cal.com https://app.cal.com;
+  connect-src 'self' https://challenges.cloudflare.com https://*.cal.com https://cal.com https://app.cal.com https://api.cal.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;
+  frame-src 'self' https://challenges.cloudflare.com https://*.cal.com https://cal.com https://app.cal.com https://*.googletagmanager.com;
   child-src 'self' https://challenges.cloudflare.com https://*.cal.com https://cal.com https://app.cal.com;
   object-src 'none';
   base-uri 'self';
