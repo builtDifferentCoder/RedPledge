@@ -39,7 +39,7 @@ export function SelectedWorkSection({ work }: SelectedWorkSectionProps) {
             </p>
           </div>
 
-          <Button asChild variant="primary" size="md">
+          <Button asChild variant="primary" size="md" className="shrink-0">
             <Link href="/work">View All Work</Link>
           </Button>
         </div>

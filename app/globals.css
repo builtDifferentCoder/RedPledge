@@ -49,27 +49,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Neo-brutalism Utilities */
-.border-ink {
-  border-width: 2.5px;
-  border-color: #1a0505;
-}
-
-.shadow-hard {
-  box-shadow: 4px 4px 0px 0px #1a0505;
-}
-
-.shadow-hard-sm {
-  box-shadow: 2px 2px 0px 0px #1a0505;
-}
-
-.shadow-hard-md {
-  box-shadow: 6px 6px 0px 0px #1a0505;
-}
-
-.shadow-hard-lg {
-  box-shadow: 8px 8px 0px 0px #1a0505;
-}
+/*
+ * border-ink and shadow-hard-* come from the @theme tokens above. Do not
+ * redeclare them here as plain CSS: unlayered rules beat every Tailwind
+ * utility, which turns border-b/border-t into full boxes and breaks
+ * hover:/active: shadow states.
+ */
 
 /* Animations */
 @keyframes marquee {

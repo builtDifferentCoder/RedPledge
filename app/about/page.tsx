@@ -344,7 +344,7 @@ export default function AboutPage() {
                 className="flex flex-col justify-between"
               >
                 <CardHeader>
-                  <div className="mb-2 flex items-center justify-between gap-2 font-mono text-xs">
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-xs">
                     <Badge variant="maroon" pill>
                       {member.role}
                     </Badge>
