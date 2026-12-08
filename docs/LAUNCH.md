@@ -117,7 +117,6 @@ To prevent duplicate content penalties in Google Search and unify traffic:
   User-Agent: *
   Allow: /
   Disallow: /api/
-  Disallow: /styleguide
 
   Sitemap: https://redpledge.tech/sitemap.xml
   ```

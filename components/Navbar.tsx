@@ -32,7 +32,7 @@ export function Navbar() {
 
         {/* Desktop Navigation */}
         <nav
-          className="hidden items-center gap-8 md:flex"
+          className="hidden items-center gap-8 lg:flex"
           aria-label="Main navigation"
         >
           {siteConfig.nav.map((item) => (
@@ -48,7 +48,7 @@ export function Navbar() {
         </nav>
 
         {/* Desktop CTAs */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <Button asChild variant="ghost" size="sm">
             <Link href={siteConfig.cta.secondary.href}>
               {siteConfig.cta.secondary.label}

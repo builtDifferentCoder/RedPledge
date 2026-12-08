@@ -45,7 +45,7 @@ export default function BookCallPage() {
       <Section variant="paper" className="py-16 sm:py-24">
         <Container size="lg">
           <div className="mx-auto mb-12 flex max-w-3xl flex-col items-center text-center">
-            <div className="mb-4 flex items-center gap-3">
+            <div className="mb-4 flex flex-wrap items-center justify-center gap-3">
               <Badge variant="mint">15-Minute Review</Badge>
               <Sticker tilt="slight-right" variant="sun" className="text-xs">
                 Zero Pushy Sales
@@ -66,7 +66,7 @@ export default function BookCallPage() {
             </p>
 
             {/* Who you'll talk to banner */}
-            <div className="border-ink/20 shadow-hard-xs text-ink mt-6 inline-flex items-center gap-2 rounded-md border bg-white/80 px-4 py-2 font-mono text-xs font-semibold">
+            <div className="border-ink/20 shadow-hard-xs text-ink mt-6 inline-block max-w-full rounded-md border bg-white/80 px-4 py-2 font-mono text-xs font-semibold">
               Who you&apos;ll talk to:{" "}
               <span className="text-maroon font-bold">
                 {siteConfig.founder.name}

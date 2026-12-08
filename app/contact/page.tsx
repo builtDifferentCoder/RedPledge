@@ -88,7 +88,7 @@ export default function ContactPage() {
             </p>
 
             {/* Who you'll talk to pill */}
-            <div className="border-ink/20 shadow-hard-xs text-ink mt-2 inline-flex items-center gap-2 rounded-md border bg-white px-4 py-2 font-mono text-xs font-semibold">
+            <div className="border-ink/20 shadow-hard-xs text-ink mt-2 inline-block max-w-full rounded-md border bg-white px-4 py-2 font-mono text-xs font-semibold">
               Who you&apos;ll talk to:{" "}
               <span className="text-maroon font-bold">
                 {siteConfig.founder.name}

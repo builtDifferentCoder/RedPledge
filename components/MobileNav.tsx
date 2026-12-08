@@ -22,7 +22,7 @@ export function MobileNav({ nav, cta }: MobileNavProps) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Trigger asChild>
           <button
@@ -37,7 +37,7 @@ export function MobileNav({ nav, cta }: MobileNavProps) {
         <Dialog.Portal>
           <Dialog.Overlay className="bg-ink/70 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 backdrop-blur-xs transition-opacity duration-200" />
           <Dialog.Content
-            className="border-ink bg-paper shadow-hard-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right fixed inset-y-0 right-0 z-50 flex w-full max-w-full flex-col justify-between border-l-[2.5px] p-5 transition-transform duration-200 focus:outline-none motion-reduce:transition-none sm:max-w-sm sm:p-6"
+            className="border-ink bg-paper shadow-hard-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right fixed inset-y-0 right-0 z-50 flex w-full max-w-full flex-col justify-between gap-8 overflow-y-auto overscroll-contain border-l-[2.5px] p-5 transition-transform duration-200 focus:outline-none motion-reduce:transition-none sm:max-w-sm sm:p-6"
             aria-describedby="mobile-nav-description"
           >
             <div>

@@ -286,11 +286,11 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
             </p>
           </div>
 
-          <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-4">
+          <div className="mx-auto grid max-w-4xl grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
             {service.stack.map((item) => (
               <div
                 key={item.name}
-                className="border-ink shadow-hard-xs flex items-center gap-3 rounded-lg border-[2.5px] bg-white px-5 py-3"
+                className="border-ink shadow-hard-xs flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-lg border-[2.5px] bg-white px-5 py-3 sm:justify-start"
               >
                 <span className="font-display text-ink text-base font-bold">
                   {item.name}

@@ -77,8 +77,7 @@ test.describe("Sitemap Crawl, Metadata & Internal Link Verification", () => {
           href.startsWith("/") &&
           !href.startsWith("//") &&
           !href.startsWith("/#") &&
-          !href.startsWith("/api") &&
-          !href.startsWith("/styleguide")
+          !href.startsWith("/api")
         ) {
           const cleanPath = href.split("#")[0].split("?")[0];
           if (cleanPath && cleanPath.length > 0) {

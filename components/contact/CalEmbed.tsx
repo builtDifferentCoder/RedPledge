@@ -53,21 +53,21 @@ export function CalEmbed({
     <Card
       variant="paper"
       className={cn(
-        "border-ink shadow-hard-md overflow-hidden border-[2.5px]",
+        "border-ink shadow-hard-md overflow-hidden border-[2.5px] p-0",
         className
       )}
     >
-      <CardHeader className="border-ink bg-mint/20 border-b-[2.5px] pb-4">
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <CardTitle className="font-display text-ink flex items-center gap-2 text-xl font-bold">
+      <CardHeader className="border-ink bg-mint/20 mb-0 border-b-[2.5px] px-4 py-4 sm:px-6 sm:py-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+          <div className="min-w-0">
+            <CardTitle className="font-display text-ink flex items-center gap-2 text-xl leading-tight font-bold">
               <Calendar
-                className="text-maroon h-5 w-5 stroke-[2.5]"
+                className="text-maroon h-5 w-5 shrink-0 stroke-[2.5]"
                 aria-hidden="true"
               />
               Direct Discovery Call
             </CardTitle>
-            <CardDescription className="text-ink/80 mt-1 text-sm">
+            <CardDescription className="text-ink/80 mt-2 text-sm">
               Prefer speaking directly? Schedule a 30-minute technical
               consultation with our engineering partners.
             </CardDescription>
@@ -76,7 +76,7 @@ export function CalEmbed({
             href={`https://cal.com/${cleanLink}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-maroon focus-visible:ring-ink hidden items-center gap-1.5 rounded font-mono text-xs font-bold hover:underline focus-visible:ring-2 focus-visible:outline-none sm:inline-flex"
+            className="text-maroon focus-visible:ring-ink inline-flex shrink-0 items-center gap-1.5 self-start rounded font-mono text-xs font-bold whitespace-nowrap hover:underline focus-visible:ring-2 focus-visible:outline-none sm:mt-1"
             aria-label="Open in Tab on Cal.com (opens in new window)"
           >
             <span>Open in Tab</span>
@@ -106,10 +106,13 @@ export function CalEmbed({
               variant="primary"
               size="lg"
               onClick={handleActivate}
-              className="gap-2"
+              className="w-full gap-2 px-4 text-sm sm:w-auto sm:px-7 sm:text-base"
               data-testid="load-cal-embed-button"
             >
-              <Calendar className="h-4 w-4" aria-hidden="true" />
+              <Calendar
+                className="h-4 w-4 max-[359px]:hidden"
+                aria-hidden="true"
+              />
               Load Booking Calendar
             </Button>
           </div>

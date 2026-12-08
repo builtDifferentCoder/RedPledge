@@ -135,7 +135,7 @@ export function ContactForm({
     <Card
       variant="paper"
       className={cn(
-        "border-ink bg-paper shadow-hard-lg relative border-[2.5px] p-6 sm:p-8",
+        "border-ink bg-paper shadow-hard-lg relative border-[2.5px] p-5 sm:p-8",
         className
       )}
     >
@@ -214,7 +214,7 @@ export function ContactForm({
             onSubmit={handleSubmit(onSubmit)}
             noValidate
             data-testid="contact-form"
-            className="space-y-6"
+            className="flex flex-col gap-6"
           >
             {/* Honeypot field (hidden from sight and screen readers) */}
             <div className="sr-only" aria-hidden="true" tabIndex={-1}>
@@ -333,7 +333,7 @@ export function ContactForm({
             </div>
 
             {/* Services of Interest (Multi-Select) */}
-            <fieldset className="m-0 border-0 p-0">
+            <fieldset className="m-0 min-w-0 border-0 p-0">
               <legend className="text-ink flex items-center gap-1 font-mono text-xs font-bold tracking-wider uppercase select-none">
                 Services of Interest
                 <span className="text-red font-black" aria-hidden="true">
@@ -417,7 +417,7 @@ export function ContactForm({
                 disabled={
                   isSubmitting || submissionState.status === "submitting"
                 }
-                className="w-full gap-2 sm:w-auto"
+                className="w-full gap-2 px-4 text-sm sm:w-auto sm:px-7 sm:text-base"
                 data-testid="contact-submit-button"
               >
                 {isSubmitting || submissionState.status === "submitting" ? (
@@ -430,7 +430,10 @@ export function ContactForm({
                   </>
                 ) : (
                   <>
-                    <Send className="h-4 w-4" aria-hidden="true" />
+                    <Send
+                      className="h-4 w-4 max-[359px]:hidden"
+                      aria-hidden="true"
+                    />
                     <span>Send Project Inquiry</span>
                   </>
                 )}
